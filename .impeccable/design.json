@@ -1,0 +1,326 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-09T05:55:41+00:00",
+  "title": "Design System: Ngobrol karir bareng Ihsan",
+  "extensions": {
+    "colorMeta": {
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#0e1525",
+        "tonalRamp": [
+          "#070b14",
+          "#0e1525",
+          "#1f2a40",
+          "#38445e",
+          "#5a6680",
+          "#8994ab",
+          "#bcc4d4",
+          "#e6eaf1"
+        ]
+      },
+      "slate-mute": {
+        "role": "neutral",
+        "displayName": "Slate Mute",
+        "canonical": "#475169",
+        "tonalRamp": [
+          "#151a26",
+          "#262e40",
+          "#38425a",
+          "#475169",
+          "#66708a",
+          "#8e97ad",
+          "#bcc3d3",
+          "#e7eaf1"
+        ]
+      },
+      "call-blue": {
+        "role": "primary",
+        "displayName": "Call Blue",
+        "canonical": "#2150d6",
+        "tonalRamp": [
+          "#0b1b4d",
+          "#132d80",
+          "#1a40ad",
+          "#2150d6",
+          "#4a72e6",
+          "#7b9bf0",
+          "#b3c7f8",
+          "#e4edfd"
+        ]
+      },
+      "call-blue-deep": {
+        "role": "primary",
+        "displayName": "Call Blue Deep",
+        "canonical": "#1a40ad",
+        "tonalRamp": [
+          "#0b1b4d",
+          "#132d80",
+          "#1a40ad",
+          "#2150d6",
+          "#4a72e6",
+          "#7b9bf0",
+          "#b3c7f8",
+          "#e4edfd"
+        ]
+      },
+      "morning-sky": {
+        "role": "neutral",
+        "displayName": "Morning Sky",
+        "canonical": "#c4d8fb",
+        "tonalRamp": [
+          "#1b3a78",
+          "#2e56a8",
+          "#5a83d6",
+          "#8fb0f3",
+          "#adc6f8",
+          "#c4d8fb",
+          "#dbe8fd",
+          "#f1f6ff"
+        ]
+      },
+      "sky-wash": {
+        "role": "neutral",
+        "displayName": "Sky Wash",
+        "canonical": "#e4edfd",
+        "tonalRamp": [
+          "#1b3a78",
+          "#2e56a8",
+          "#5a83d6",
+          "#8fb0f3",
+          "#c4d8fb",
+          "#d6e3fc",
+          "#e4edfd",
+          "#f4f8ff"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#1a1d24",
+          "#3a3f4a",
+          "#5d6370",
+          "#868c98",
+          "#b1b6bf",
+          "#d8dbe0",
+          "#eef0f3",
+          "#ffffff"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "rgba(33,80,214,0.16)"
+      },
+      "grid-rule": {
+        "role": "neutral",
+        "displayName": "Grid Rule",
+        "canonical": "rgba(33,80,214,0.07)"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Italic. The hello in the first screen; one per page."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Italic. Section headings, balanced wrap."
+      },
+      "statement": {
+        "displayName": "Statement",
+        "purpose": "Uppercase. The role line; one per page, plus the 6.5% ghost word."
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "Italic, tabular numerals. Stats and career-path years."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Card titles, company names, step titles."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Paragraphs, max 52ch; quotes run at clamp(20px, 2.05vw, 27px)."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Buttons, counters (tabular), step labels in Call Blue."
+      }
+    },
+    "shadows": [
+      {
+        "name": "button-lift",
+        "value": "0 6px 16px -6px rgba(33,80,214,.55)",
+        "purpose": "Call Blue buttons at rest."
+      },
+      {
+        "name": "button-lift-hover",
+        "value": "0 10px 22px -8px rgba(33,80,214,.65)",
+        "purpose": "Call Blue buttons on hover, with a 1px rise."
+      },
+      {
+        "name": "key-card-glow",
+        "value": "0 18px 40px -24px rgba(33,80,214,.8)",
+        "purpose": "The single highlighted topic card."
+      },
+      {
+        "name": "overlay-control",
+        "value": "0 6px 16px -8px rgba(14,21,37,.45)",
+        "purpose": "Round buttons over photographs."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(.16,1,.3,1)",
+        "purpose": "Every state transition and the portrait entrance."
+      },
+      {
+        "name": "portrait-rise",
+        "value": "1.2s ease-out: translateY(32px) + blur(8px) to rest",
+        "purpose": "The one authored entrance: the first-screen cutout rises and sharpens."
+      },
+      {
+        "name": "album-timer",
+        "value": "4.5s linear",
+        "purpose": "Album auto-advance, shown as a white bar."
+      },
+      {
+        "name": "review-timer",
+        "value": "7s to 14s linear, by quote length",
+        "purpose": "Review auto-advance, shown as a Call Blue ring around the active face."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "path-3col",
+        "value": "1100px"
+      },
+      {
+        "name": "stack",
+        "value": "900px"
+      },
+      {
+        "name": "single",
+        "value": "700px"
+      },
+      {
+        "name": "phone-name",
+        "value": "420px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Every action: book, scroll to price, next.",
+      "html": "<a class=\"ds-btn\" href=\"#\">Ajak ngobrol <svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></a>",
+      "css": ".ds-btn{font-family:Poppins,ui-sans-serif,system-ui,sans-serif;display:inline-flex;align-items:center;gap:10px;border-radius:999px;background:#2150d6;color:#fff;font-weight:500;font-size:15px;line-height:1;padding:15px 24px;text-decoration:none;box-shadow:0 6px 16px -6px rgba(33,80,214,.55);transition:background-color .25s,box-shadow .35s cubic-bezier(.16,1,.3,1),transform .35s cubic-bezier(.16,1,.3,1)}.ds-btn svg{transition:transform .35s cubic-bezier(.16,1,.3,1)}.ds-btn:hover{background:#1a40ad;box-shadow:0 10px 22px -8px rgba(33,80,214,.65);transform:translateY(-1px)}.ds-btn:hover svg{transform:translateX(3px)}.ds-btn:focus-visible{outline:2px solid #2150d6;outline-offset:3px}"
+    },
+    {
+      "name": "Line Button",
+      "kind": "button",
+      "refersTo": "button-line",
+      "description": "Secondary actions that leave the page (LinkedIn).",
+      "html": "<a class=\"ds-btn-line\" href=\"#\"><svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z\"/><rect width=\"4\" height=\"12\" x=\"2\" y=\"9\"/><circle cx=\"4\" cy=\"4\" r=\"2\"/></svg>Kenalan di LinkedIn</a>",
+      "css": ".ds-btn-line{font-family:Poppins,ui-sans-serif,system-ui,sans-serif;display:inline-flex;align-items:center;gap:10px;border-radius:999px;background:#fff;color:#0e1525;border:1px solid rgba(33,80,214,.16);font-weight:500;font-size:15px;line-height:1;padding:15px 24px;text-decoration:none;transition:border-color .25s}.ds-btn-line svg{color:#2150d6}.ds-btn-line:hover{border-color:#2150d6}.ds-btn-line:focus-visible{outline:2px solid #2150d6;outline-offset:3px}"
+    },
+    {
+      "name": "Round Control",
+      "kind": "button",
+      "refersTo": "button-round",
+      "description": "Carousel previous / next; next is filled Call Blue.",
+      "html": "<span class=\"ds-rounds\"><button class=\"ds-round\" aria-label=\"Sebelumnya\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M19 12H5\"/><path d=\"m12 19-7-7 7-7\"/></svg></button><button class=\"ds-round ds-round-next\" aria-label=\"Berikutnya\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></button></span>",
+      "css": ".ds-rounds{display:inline-flex;gap:10px}.ds-round{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;cursor:pointer;background:#fff;border:1px solid rgba(33,80,214,.16);color:#0e1525;transition:border-color .2s,color .2s,transform .3s cubic-bezier(.16,1,.3,1)}.ds-round:hover{border-color:#2150d6;color:#2150d6}.ds-round:active{transform:scale(.94)}.ds-round:focus-visible{outline:2px solid #2150d6;outline-offset:3px}.ds-round-next{background:#2150d6;border-color:#2150d6;color:#fff}.ds-round-next:hover{background:#1a40ad;border-color:#1a40ad;color:#fff}"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "button-primary",
+      "description": "Italic name, five links with a drawn underline, small Call Blue pill.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-logo\" href=\"#\">Ihsan Satriawan</a><span class=\"ds-links\"><a href=\"#\">Kenalan</a><a href=\"#\">Kata mereka</a><a href=\"#\">Harga</a></span><a class=\"ds-pill\" href=\"#\">Ngobrol yuk</a></nav>",
+      "css": ".ds-nav{font-family:Poppins,ui-sans-serif,system-ui,sans-serif;display:flex;align-items:center;gap:32px;padding:20px 0;color:#0e1525}.ds-nav a{color:inherit;text-decoration:none}.ds-logo{font-style:italic;font-weight:300;font-size:24px;margin-right:auto}.ds-links{display:flex;gap:28px;font-size:15px}.ds-links a{position:relative;padding:4px 0}.ds-links a::after{content:\"\";position:absolute;left:0;right:0;bottom:0;height:1.5px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.16,1,.3,1)}.ds-links a:hover::after{transform:scaleX(1)}.ds-links a:focus-visible,.ds-pill:focus-visible{outline:2px solid #2150d6;outline-offset:3px}.ds-pill{background:#2150d6;color:#fff!important;border-radius:999px;padding:12px 20px;font-size:14px;font-weight:500;box-shadow:0 6px 16px -6px rgba(33,80,214,.55)}.ds-pill:hover{background:#1a40ad}"
+    },
+    {
+      "name": "Topic Card",
+      "kind": "card",
+      "refersTo": "card-topic",
+      "description": "Hairline card, title on top, line pinned to the bottom; one key card per grid in Call Blue.",
+      "html": "<div class=\"ds-topics\"><div class=\"ds-topic\"><h3>Lagi buntu di kerjaan</h3><p>Soal tim, atasan, atau project yang bikin deg-degan.</p></div><div class=\"ds-topic ds-topic-key\"><h3>Galau jadi engineer di era AI</h3><p>Masih relevan nggak ya?</p></div></div>",
+      "css": ".ds-topics{font-family:Poppins,ui-sans-serif,system-ui,sans-serif;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.ds-topic{display:flex;flex-direction:column;justify-content:space-between;gap:40px;min-height:190px;padding:28px;border-radius:16px;border:1px solid rgba(33,80,214,.16);background:#fff;color:#0e1525}.ds-topic h3{margin:0;font-size:22px;font-weight:500;line-height:1.25;letter-spacing:-.01em}.ds-topic p{margin:0;color:#475169;font-size:15.5px}.ds-topic-key{background:#2150d6;border-color:#2150d6;color:#fff;box-shadow:0 18px 40px -24px rgba(33,80,214,.8)}.ds-topic-key p{color:rgba(255,255,255,.86)}"
+    },
+    {
+      "name": "Section Head",
+      "kind": "custom",
+      "refersTo": "band-sky",
+      "description": "Italic headline left, one muted sentence right, on a Sky Wash band.",
+      "html": "<div class=\"ds-band\"><div class=\"ds-head\"><h2>Kata teman-teman yang udah ngobrol</h2><p>Review asli dari sesi 1on1.</p></div></div>",
+      "css": ".ds-band{font-family:Poppins,ui-sans-serif,system-ui,sans-serif;background:#e4edfd;padding:48px 32px;color:#0e1525}.ds-head{display:grid;grid-template-columns:1.25fr 1fr;gap:24px 48px;align-items:end}.ds-head h2{margin:0;font-style:italic;font-weight:300;font-size:48px;line-height:1.02;letter-spacing:-.03em;text-wrap:balance}.ds-head p{margin:0;color:#475169;font-size:16px;justify-self:end}"
+    },
+    {
+      "name": "Career Path Stop",
+      "kind": "custom",
+      "refersTo": "band-sky",
+      "description": "Italic year, dot on a line, title, role; the last stop is Call Blue with a dashed fading tail.",
+      "html": "<ol class=\"ds-path\"><li><span class=\"ds-yr\">2024</span><span class=\"ds-dot\"></span><b>ByteDance / TikTok Shop</b></li><li class=\"ds-now\"><span class=\"ds-yr\">Sekarang</span><span class=\"ds-dot\"></span><b>On a mission: AI Native Engineer</b></li></ol>",
+      "css": ".ds-path{font-family:Poppins,ui-sans-serif,system-ui,sans-serif;list-style:none;margin:0;padding:24px;display:grid;grid-template-columns:1fr 1fr;gap:28px;background:#e4edfd;color:#0e1525}.ds-path li{position:relative;display:flex;flex-direction:column}.ds-yr{font-style:italic;font-weight:300;font-size:40px;letter-spacing:-.03em;line-height:1}.ds-dot{width:14px;height:14px;border-radius:50%;border:2px solid #0e1525;background:#e4edfd;margin:16px 0 18px;position:relative;z-index:1}.ds-path li::after{content:\"\";position:absolute;top:62px;left:14px;right:-28px;border-top:2px solid rgba(14,21,37,.28)}.ds-path b{font-weight:500;font-size:18px}.ds-now .ds-yr{color:#2150d6}.ds-now .ds-dot{background:#2150d6;border-color:#2150d6;box-shadow:0 0 0 6px rgba(33,80,214,.16)}.ds-now::after{right:0!important;border-top:2px dashed #2150d6!important;-webkit-mask:linear-gradient(90deg,#000 25%,transparent);mask:linear-gradient(90deg,#000 25%,transparent)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Morning Coffee Chat",
+    "overview": "The page reads like a friend's portfolio opened over coffee in the morning: a white page that warms into a soft sky blue, a real person standing in the middle of the first screen, and a name said out loud in a relaxed italic. Nothing is staged as a sales funnel. The proof is people (photos, verbatim reviews, a career path) and the ask is small: a coffee.\n\nDensity is calm. Big quiet type and real photographs carry the weight; small text stays short and casual Indonesian, with English tech terms and the occasional inline emoji as tone of voice. One blue does every job that asks something of the visitor. The world follows the user's chosen reference: a light personal-portfolio layout with a big name, a half-body cutout over a sky gradient with a faint drafting grid, rounded photo frames, a stats row and a testimonial block.",
+    "keyCharacteristics": [
+      "White to sky-blue grounds only; one call blue for actions and \"now\".",
+      "Two type voices from one family: Poppins italic 300 speaks, Poppins 800 uppercase declares.",
+      "Real photographs and cutouts derived from them; no illustration.",
+      "Hairline blue borders, pills for actions, 16px rounded frames.",
+      "Things that move on their own show a timer and stop when touched, hovered, focused or off screen."
+    ],
+    "rules": [
+      {
+        "name": "The One Blue Rule",
+        "body": "Call Blue means \"this is for you to do\" or \"this is now\". It is never used for decoration at full strength; decorative blue (grid, ghost word) stays at 7% or less.",
+        "section": "colors"
+      },
+      {
+        "name": "The Light Ground Rule",
+        "body": "Grounds are Paper, Sky Wash, Morning Sky (first screen only) or Call Blue (closing panel). No dark bands: the chosen reference is a light portfolio.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Voices Rule",
+        "body": "Italic 300 speaks (names, headings, numbers); 800 uppercase declares (one role line). Never set both in one line, and never use 800 for a section heading.",
+        "section": "typography"
+      },
+      {
+        "name": "The Inline Emoji Rule",
+        "body": "Emoji appear only at the end of a casual sentence, at most one per card or paragraph and a handful per page, glued to the last word with a no-break space and hidden from screen readers. Never as icons, in headings of the first screen, on buttons, in numbers or in review quotes (quotes keep the reviewer's own).",
+        "section": "typography"
+      },
+      {
+        "name": "The Single Elevation Rule",
+        "body": "A surface declares one elevation: a hairline border or a shadow, never both.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** use Call Blue (#2150d6) for every action and for \"now\", and nothing else at full strength.",
+      "**Do** say names, headings and numbers in Poppins italic 300 with tracking between -0.03em and -0.035em.",
+      "**Do** use real photographs and cutouts made from them; place cutouts on an edge.",
+      "**Do** give anything that moves on its own a visible timer and a pause control.",
+      "**Do** keep tabular numerals on counters, stats, years and prices."
+    ],
+    "donts": [
+      "**Don't** add dark section bands; grounds stay white, sky or Call Blue.",
+      "**Don't** combine a hairline border and a soft shadow on one surface.",
+      "**Don't** use emoji as icons, on buttons, in numbers or more than once per card or paragraph.",
+      "**Don't** add labels above headings; the heading carries the section.",
+      "**Don't** extend the drafting grid beyond the first screen; it belongs to the reference's hero only."
+    ]
+  }
+}

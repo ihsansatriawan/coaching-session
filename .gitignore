@@ -1,0 +1,13 @@
+# macOS
+.DS_Store
+
+# Raw source photos: large, and some show colleagues.
+# The page only uses the optimized .webp versions.
+assets/*.HEIC
+assets/*.heic
+assets/*.zip
+assets/*.jpg
+assets/*.jpeg
+
+# Local Claude Code settings
+.claude/settings.local.json

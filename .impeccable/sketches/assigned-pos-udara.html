@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><title>Sketsa: Pos Udara</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{width:1440px;height:900px;overflow:hidden}
+body{background:#dfe9f3;font-family:Archivo,sans-serif;color:#1b2a5c;position:relative}
+.edge{position:absolute;inset:0;padding:18px;background:repeating-linear-gradient(-45deg,#d2352b 0 26px,#fbfaf6 26px 40px,#1b2a5c 40px 66px,#fbfaf6 66px 80px)}
+.paper{position:absolute;inset:18px;background:#dfe9f3}
+.from{position:absolute;left:72px;top:56px;font-size:15px;line-height:1.6}
+.from b{font-stretch:125%;letter-spacing:.06em;font-size:13px;display:block;margin-bottom:6px}
+nav{position:absolute;left:72px;top:150px;display:flex;gap:28px;font-size:15px;font-weight:600}
+h1{position:absolute;left:72px;top:250px;font-size:112px;line-height:.92;font-stretch:70%;font-weight:850;letter-spacing:-.02em;text-transform:uppercase;width:780px}
+h1 em{font-style:normal;color:#d2352b}
+.lede{position:absolute;left:76px;top:520px;width:560px;font-size:20px;line-height:1.5}
+.cta{position:absolute;left:72px;top:640px;display:flex;gap:16px;align-items:center}
+.btn{background:#d2352b;color:#fff;font-weight:800;font-stretch:110%;font-size:20px;padding:22px 30px;border-radius:6px;letter-spacing:.02em}
+.btn2{border:2px solid #1b2a5c;padding:20px 26px;border-radius:6px;font-weight:700;font-size:18px}
+.stamp{position:absolute;right:120px;top:70px;width:330px;height:410px;background:#fbfaf6;transform:rotate(3deg);padding:18px;
+ -webkit-mask:radial-gradient(circle 9px at 9px 9px,#0000 98%,#000) -9px -9px/22px 22px;box-shadow:0 18px 40px rgba(27,42,92,.25)}
+.stamp .pic{height:290px;background:#1b2a5c url(../../assets/ihsan.webp) center 20%/cover;background-blend-mode:screen;filter:grayscale(1) contrast(1.2);position:relative}
+.stamp .pic::after{content:"";position:absolute;inset:0;background:#2c4bb0;mix-blend-mode:multiply}
+.stamp .row{display:flex;justify-content:space-between;align-items:end;margin-top:12px}
+.stamp .old{font-size:30px;font-weight:800;font-stretch:80%;text-decoration:line-through 4px #1b2a5c}
+.stamp .ind{font-size:14px;letter-spacing:.2em;font-weight:700}
+.over{position:absolute;right:150px;top:330px;transform:rotate(-8deg);color:#d2352b;font-size:64px;font-weight:900;font-stretch:65%;letter-spacing:-.01em}
+.pm{position:absolute;right:360px;top:330px;width:190px;height:190px;border:4px solid rgba(27,42,92,.75);border-radius:50%;display:grid;place-items:center;text-align:center;font-weight:800;font-size:18px;color:rgba(27,42,92,.8);transform:rotate(-12deg)}
+.waves{position:absolute;right:540px;top:380px;width:260px;height:90px;border-top:4px solid rgba(27,42,92,.5);border-bottom:4px solid rgba(27,42,92,.5)}
+.to{position:absolute;right:120px;bottom:90px;width:520px;font-family:Kalam,cursive;font-size:34px;line-height:1.4;border-top:2px solid #1b2a5c;padding-top:14px}
+.to small{font-family:Archivo;font-size:14px;letter-spacing:.15em;font-weight:700;display:block}
+.label{position:absolute;left:72px;bottom:80px;background:#1b2a5c;color:#fff;padding:12px 18px;font-weight:800;font-stretch:120%;letter-spacing:.1em;font-size:22px}
+</style></head><body>
+<div class="edge"></div><div class="paper"></div>
+<div class="from"><b>DARI</b>Ihsan Satriawan<br>Engineering Manager, ex-Tokopedia &amp; TikTok Shop<br>Jakarta</div>
+<nav><span>Cerita</span><span>Kata mereka</span><span>Cara ngobrol</span><span>Harga</span></nav>
+<h1>Lagi buntu soal karir? <em>Ngobrol dulu, yuk.</em></h1>
+<p class="lede">Bukan sesi diarahkan. 45 menit ngobrol santai sama orang yang pernah jalan dari engineer sampai EM. Kamu cerita, aku dengerin, kita cari jalan bareng.</p>
+<div class="cta"><span class="btn">Pesan jadwal · Rp50.000</span><span class="btn2">Baca kata mereka</span></div>
+<div class="waves"></div><div class="pm">JAKARTA<br>45 MENIT<br>ONLINE</div>
+<div class="stamp"><div class="pic"></div><div class="row"><span class="ind">INDONESIA</span><span class="old">Rp100.000</span></div></div>
+<div class="over">Rp50.000</div>
+<div class="to"><small>KEPADA</small>Kamu, yang lagi bingung<br>mau ke mana habis ini</div>
+<div class="label">POS UDARA</div>
+</body></html>

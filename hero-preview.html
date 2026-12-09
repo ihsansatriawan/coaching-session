@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contoh hero — Ngobrol karir bareng Ihsan</title>
+<link rel="preload" href="assets/fonts/poppins-300-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/poppins-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/hero-ihsan-cutout.webp" as="image">
+<style>
+  @font-face{font-family:"Poppins";font-style:italic;font-weight:300;font-display:swap;src:url("assets/fonts/poppins-300-italic-latin.woff2") format("woff2")}
+  @font-face{font-family:"Poppins";font-style:normal;font-weight:400;font-display:swap;src:url("assets/fonts/poppins-400-latin.woff2") format("woff2")}
+  @font-face{font-family:"Poppins";font-style:normal;font-weight:500;font-display:swap;src:url("assets/fonts/poppins-500-latin.woff2") format("woff2")}
+  @font-face{font-family:"Poppins";font-style:normal;font-weight:800;font-display:swap;src:url("assets/fonts/poppins-800-latin.woff2") format("woff2")}
+
+  :root{
+    --ink:#0e1525;
+    --mute:#475169;
+    --blue:#2150d6;
+    --blue-deep:#1a40ad;
+    --sky:#c4d8fb;
+    --sky-soft:#e4edfd;
+    --rule:rgba(33,80,214,.07);
+    --ease-out:cubic-bezier(.16,1,.3,1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%;scrollbar-color:var(--blue) var(--sky-soft)}
+  body{font-family:"Poppins",ui-sans-serif,system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.5;caret-color:var(--blue);-webkit-font-smoothing:antialiased}
+  ::selection{background:var(--blue);color:#fff}
+  a{color:inherit;text-decoration:none}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:999px}
+  img{display:block;max-width:100%}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* ---------- top: nav + hero share one surface, like the reference ---------- */
+  .top{
+    position:relative;overflow:hidden;isolation:isolate;
+    background:linear-gradient(180deg,#fff 0%,#fff 34%,var(--sky-soft) 66%,var(--sky) 100%);
+  }
+  /* faint drafting grid from the reference, fading out toward the blue */
+  .top::before{
+    content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+    background-image:linear-gradient(var(--rule) 1px,transparent 1px),linear-gradient(90deg,var(--rule) 1px,transparent 1px);
+    background-size:72px 72px;background-position:center top;
+    -webkit-mask-image:linear-gradient(#000 20%,transparent 85%);mask-image:linear-gradient(#000 20%,transparent 85%);
+  }
+  .wrap{max-width:1280px;margin:0 auto;padding:0 clamp(20px,4vw,56px)}
+
+  nav{display:flex;align-items:center;gap:clamp(20px,2.6vw,40px);padding:26px 0}
+  .logo{font-style:italic;font-weight:300;font-size:24px;letter-spacing:-.01em;margin-right:auto}
+  .links{display:flex;gap:clamp(18px,2.2vw,34px);font-size:15px;font-weight:400}
+  .links a{position:relative;padding:4px 0}
+  .links a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease-out)}
+  .links a:hover::after{transform:scaleX(1)}
+
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;border-radius:999px;
+    background:var(--blue);color:#fff;font-weight:500;font-size:15px;line-height:1;
+    padding:14px 22px;box-shadow:0 6px 16px -6px rgba(33,80,214,.55);
+    transition:background-color .25s,box-shadow .35s var(--ease-out),transform .35s var(--ease-out);
+  }
+  .btn svg{width:18px;height:18px;transition:transform .35s var(--ease-out)}
+  .btn:hover{background:var(--blue-deep);box-shadow:0 10px 22px -8px rgba(33,80,214,.65);transform:translateY(-1px)}
+  .btn:hover svg{transform:translateX(3px)}
+  .btn:active{transform:translateY(0)}
+  .btn-sm{padding:12px 20px;font-size:14px}
+
+  .hero{
+    position:relative;
+    display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+    grid-template-rows:auto 1fr auto;column-gap:clamp(16px,2vw,32px);
+    min-height:clamp(600px,calc(100svh - 96px),820px);
+    padding-top:clamp(16px,3vh,40px);
+  }
+  .ghost{
+    position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);z-index:0;
+    font-weight:800;font-size:clamp(120px,16vw,236px);line-height:.8;letter-spacing:-.03em;white-space:nowrap;
+    color:rgba(33,80,214,.065);pointer-events:none;user-select:none;
+  }
+  h1{
+    grid-column:1;grid-row:1;position:relative;z-index:2;
+    font-style:italic;font-weight:300;font-size:clamp(56px,6.4vw,96px);line-height:.92;letter-spacing:-.035em;
+  }
+  .hero .cta{grid-column:1;grid-row:2;align-self:start;justify-self:start;margin-top:28px;position:relative;z-index:2}
+  .lede{grid-column:1;grid-row:3;position:relative;z-index:2;max-width:23ch;font-size:clamp(18px,1.45vw,21px);line-height:1.45;padding-bottom:clamp(40px,7vh,72px);text-wrap:pretty}
+
+  .photo{
+    grid-column:2;grid-row:1 / 4;align-self:end;position:relative;z-index:1;
+    height:clamp(520px,calc(100svh - 150px),760px);width:auto;max-width:none;
+    animation:rise 1.1s var(--ease-out) both;
+  }
+  @keyframes rise{from{transform:translateY(28px);filter:blur(6px)}to{transform:none;filter:none}}
+
+  .follow{grid-column:3;grid-row:1;justify-self:end;position:relative;z-index:2;max-width:290px;padding-top:12px}
+  .follow-title{font-size:17px;font-weight:500;margin-bottom:12px}
+  .social{display:flex;gap:10px;margin-bottom:16px}
+  .social a{
+    display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px 0 12px;border-radius:999px;
+    background:rgba(255,255,255,.8);border:1px solid rgba(33,80,214,.18);font-size:14px;font-weight:500;color:var(--ink);
+    transition:border-color .25s,background-color .25s;
+  }
+  .social a:hover{border-color:var(--blue);background:#fff}
+  .social svg{width:17px;height:17px;color:var(--blue)}
+  .follow-desc{color:var(--mute);font-size:15px;line-height:1.55;text-wrap:pretty}
+
+  .role{
+    grid-column:3;grid-row:3;justify-self:end;position:relative;z-index:2;
+    font-weight:800;text-transform:uppercase;font-size:clamp(40px,4.4vw,66px);line-height:.95;letter-spacing:-.02em;
+    padding-bottom:clamp(40px,7vh,72px);
+  }
+
+  /* ---------- small screens ---------- */
+  @media (max-width:900px){
+    .links{display:none}
+    .hero{grid-template-columns:minmax(0,1fr);grid-template-rows:none;min-height:0;padding-top:8px}
+    .hero > *{grid-column:1}
+    h1{grid-row:1;font-size:clamp(48px,14vw,72px)}
+    .lede{grid-row:2;max-width:32ch;padding-bottom:0;margin-top:16px;font-size:17px}
+    .hero .cta{grid-row:3;margin-top:22px}
+    .follow{grid-row:4;justify-self:start;padding-top:28px;max-width:none}
+    .follow-desc{max-width:34ch}
+    /* photo bottom-left, pointing at the role text on its right, like desktop */
+    .photo{grid-row:5;justify-self:start;align-self:end;height:auto;width:min(56%,300px);margin:20px 0 0 -6px}
+    .role{grid-row:5;justify-self:end;align-self:center;text-align:right;padding:0;font-size:clamp(30px,9vw,48px)}
+    .ghost{top:auto;bottom:16%;transform:translateX(-50%);font-size:clamp(96px,30vw,180px)}
+  }
+  @media (min-width:601px) and (max-width:900px){
+    .hero{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+    .follow{grid-column:2;grid-row:1 / 4;justify-self:end;padding-top:14px;max-width:300px}
+    .photo,.role{grid-column:1 / 3}
+    .photo{width:min(48%,360px)}
+  }
+  @media (max-width:420px){
+    .h1-break{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+  }
+  .emo{white-space:nowrap;font-style:normal}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <nav aria-label="Navigasi utama">
+      <a class="logo" href="#top">Ihsan Satriawan</a>
+      <div class="links">
+        <a href="#tentang">Kenalan</a>
+        <a href="#review">Kata mereka</a>
+        <a href="#topik">Mau ngobrolin apa</a>
+        <a href="#perjalanan">Perjalanan</a>
+        <a href="#harga">Harga</a>
+      </div>
+      <a class="btn btn-sm" href="#harga">Ngobrol yuk</a>
+    </nav>
+
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="ghost" aria-hidden="true">SINI CERITA</div>
+
+      <h1 id="hero-title">HALO,<br>INI<span class="h1-break"><br></span> IHSAN</h1>
+      <a class="btn cta" href="#harga">Ajak ngobrol
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </a>
+      <p class="lede">Lagi mumet soal kerjaan&nbsp;<span class="emo" aria-hidden="true">😵‍💫</span> atau bingung karir mau dibawa ke mana? Sini, cerita aja dulu. Habis itu, kita pikirin bareng.</p>
+
+      <img class="photo" src="assets/hero-ihsan-cutout.webp" width="785" height="1500" alt="Ihsan tersenyum sambil menunjuk ke samping" fetchpriority="high">
+
+      <div class="follow">
+        <p class="follow-title">Kenalan dulu di</p>
+        <div class="social">
+          <a href="https://www.linkedin.com/in/ihsansatriawan/">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+            LinkedIn
+          </a>
+        </div>
+        <p class="follow-desc">Engineering Manager, ex-Tokopedia &amp; TikTok Shop. Masih ngoding tiap hari. On a mission to become an AI Native Engineer.</p>
+      </div>
+
+      <p class="role">Teman<br>ngobrol<br>karir</p>
+    </section>
+  </div>
+</header>
+
+</body>
+</html>
