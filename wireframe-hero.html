@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wireframe hero: 3 variasi · Ngobrol karir bareng Ihsan</title>
+<style>
+  :root{
+    --ink:#1d1d1f; --mute:#55565f; --label:#3f4049; --line:#c9c9cf; --fill:#ececef; --fill2:#d9d9df; --page:#f4f4f6;
+    --blue:#2150d6; --blue-deep:#1a40ad; --warn:#b42318;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--page);line-height:1.5;-webkit-font-smoothing:antialiased}
+  a{color:var(--blue);text-underline-offset:3px;cursor:pointer}
+  a:hover{color:var(--blue-deep)}
+  a:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:6px}
+  ul,ol{list-style:none}
+  .wrap{max-width:1320px;margin:0 auto;padding:0 clamp(16px,3vw,40px)}
+
+  /* ---------- page chrome ---------- */
+  .page-head{padding:40px 0 28px}
+  .page-head h1{font-size:clamp(26px,3vw,36px);font-weight:650;letter-spacing:-.02em;line-height:1.15}
+  .page-head p{color:var(--mute);max-width:72ch;margin-top:10px}
+  .jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+  .jump a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);text-decoration:none;font-size:14px;font-weight:500;transition:border-color .2s,color .2s}
+  .jump a:hover{border-color:var(--blue);color:var(--blue)}
+  .jump a:active{background:var(--fill)}
+  section{padding:40px 0 56px;border-top:1px solid var(--line)}
+  section h2{font-size:clamp(22px,2.4vw,28px);font-weight:650;letter-spacing:-.015em;line-height:1.25}
+  .idea{color:var(--mute);max-width:74ch;margin-top:6px}
+  .row{display:grid;grid-template-columns:375px minmax(0,1fr);gap:32px;margin-top:24px;align-items:start}
+  .side{display:grid;gap:28px;min-width:0}
+  figure{margin:0;min-width:0}
+  figcaption{font-size:13px;color:var(--mute);font-weight:500;margin-bottom:8px}
+  .notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 28px}
+  .notes h3{font-size:15px;font-weight:650;margin-bottom:4px}
+  .notes p,.notes li{font-size:15px;color:var(--ink)}
+  .notes ul li{padding-left:14px;position:relative}
+  .notes ul li::before{content:"";position:absolute;left:0;top:.7em;width:5px;height:5px;border-radius:50%;background:var(--mute)}
+  .issues{display:grid;gap:12px;max-width:62ch}
+  .issues li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;font-size:15px}
+  .issues .pin{position:static}
+  .issues b{font-weight:600}
+  .same{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:20px}
+  .same li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:15px}
+  .same b{display:block;font-weight:600}
+  .rec{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px 26px;margin-top:20px;max-width:78ch}
+  .rec p + p{margin-top:10px}
+  footer{padding:28px 0 40px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+
+  /* annotation pin (nomor = nomor temuan di audit) */
+  .pin{position:absolute;z-index:8;width:24px;height:24px;border-radius:50%;background:var(--warn);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center;line-height:1}
+
+  /* ---------- mobile frame (375 × 860, batas layar di 670px) ---------- */
+  .mob{overflow-x:auto}
+  .m{position:relative;width:375px;height:860px;overflow:hidden;border:1px solid var(--line);border-radius:28px;padding:0 20px;
+     background:linear-gradient(180deg,#fff 0%,#fff 28%,#eeeef2 62%,#e2e2e8 100%)}
+  .m::after{content:"";position:absolute;left:0;right:0;bottom:0;height:56px;background:linear-gradient(rgba(255,255,255,0),#fff);pointer-events:none;z-index:7}
+  .fold{position:absolute;left:0;right:0;top:670px;border-top:2px dashed var(--warn);z-index:9;pointer-events:none}
+  .fold span{position:absolute;right:10px;top:-13px;background:#fff;color:var(--warn);font-size:11px;font-weight:650;padding:2px 9px;border:1px solid var(--warn);border-radius:999px;white-space:nowrap}
+  .m-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;height:76px}
+  .m-logo{font-style:italic;font-weight:300;font-size:20px;letter-spacing:-.01em;white-space:nowrap}
+  .pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;background:var(--blue);color:#fff;font-size:14.5px;font-weight:500;white-space:nowrap}
+  .pill.sm{padding:0 16px;font-size:14px}
+  .pill.line{background:#fff;color:var(--ink);border:1px solid var(--line)}
+  .m-h1{font-style:italic;font-weight:300;font-size:46px;line-height:.92;letter-spacing:-.035em;margin-top:6px}
+  .m-role{font-weight:800;text-transform:uppercase;font-size:22px;line-height:1.1;letter-spacing:-.02em;margin-top:10px}
+  .m-sub{font-size:14.5px;line-height:1.45;color:var(--mute);margin-top:6px}
+  .m-sub.ink{color:var(--ink);font-size:15px;margin-top:8px}
+  .m-cta{margin-top:16px}
+  .m-proof{font-size:13px;color:var(--mute);margin-top:10px}
+  .m-proof b{color:var(--ink);font-weight:600}
+  .star{color:var(--blue)}
+  .m-floor{position:relative;margin:22px -20px 0;padding:22px 20px;background:#fff;border-top:1px solid var(--line);z-index:2}
+  .m-floor p{font-size:16px;line-height:1.5}
+  .m-floor .follow{display:flex;align-items:center;gap:12px;margin-top:16px;font-size:15px;font-weight:500}
+
+  /* photo placeholder: kepala + badan, rasio cutout asli 1292×1500 */
+  .ph{position:relative;aspect-ratio:1292/1500}
+  .ph::before{content:"";position:absolute;left:50%;top:4%;width:38%;aspect-ratio:1;border-radius:50%;transform:translateX(-50%);background:var(--fill2)}
+  .ph::after{content:"";position:absolute;left:3%;right:3%;top:40%;bottom:0;border-radius:46% 46% 0 0 / 28% 28% 0 0;background:var(--fill2)}
+  .ph span{position:absolute;z-index:1;left:0;right:0;bottom:16%;text-align:center;font-size:11px;font-weight:650;color:var(--label);letter-spacing:.02em}
+
+  /* review card */
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 14px 12px}
+  .quote{font-size:14px;line-height:1.45}
+  .who{display:flex;align-items:center;gap:10px;margin-top:10px}
+  .face{flex:none;width:32px;height:32px;border-radius:50%;background:var(--fill2);border:2px solid #fff}
+  .who b{display:block;font-size:13px;font-weight:600;line-height:1.2}
+  .who small{display:block;font-size:12px;color:var(--mute);line-height:1.3}
+
+  /* A */
+  .a-stage{position:relative;height:300px;margin-top:14px}
+  .a-stage .ph{position:absolute;right:-8px;bottom:0;height:100%}
+  .a-stage .card{position:absolute;left:0;bottom:14px;width:224px}
+
+  /* B */
+  .b-stage{height:230px;margin-top:12px;display:flex;justify-content:center}
+  .b-stage .ph{height:100%}
+  .b-floor{position:relative;z-index:2;margin:-14px -20px 0;padding:12px 20px 16px;background:#fff;border-top:1px solid var(--line)}
+  .b-floor .m-cta{margin-top:14px}
+  .b-path{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:8px;margin:0 -4px}
+  .b-path li{position:relative;min-width:0}
+  .b-path i{display:block;font-style:italic;font-weight:300;font-size:16px;letter-spacing:-.02em;line-height:1}
+  .b-path .dot{position:relative;z-index:1;display:block;width:10px;height:10px;border-radius:50%;border:2px solid var(--ink);background:#fff;margin:8px 0}
+  .b-path li::after{content:"";position:absolute;left:10px;right:-8px;top:29px;border-top:2px solid #9a9ba3}
+  .b-path li:last-child::after{right:-16px;border-top:2px dashed var(--blue)}
+  .b-path b{display:block;font-size:12.5px;font-weight:650;line-height:1.25}
+  .b-path small{display:block;font-size:12px;color:var(--mute);line-height:1.3}
+
+  /* C */
+  .c-stage{height:220px;margin-top:12px;display:flex;justify-content:center}
+  .c-stage .ph{height:100%}
+  .c-floor{position:relative;z-index:2;margin:-14px -20px 0;padding:12px 20px 16px;background:#fff;border-top:1px solid var(--line)}
+  .c-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .c-facts div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:2px;padding-right:8px}
+  .c-facts div + div{padding-left:10px;border-left:1px solid var(--line)}
+  .c-facts dd{font-style:italic;font-weight:300;font-size:26px;line-height:1.05;letter-spacing:-.03em}
+  .c-facts dt{font-size:12px;line-height:1.3;color:var(--mute)}
+  .faces{display:flex;align-items:center;gap:12px;margin-top:12px}
+  .stack{display:flex;flex:none}
+  .stack .face{width:34px;height:34px}
+  .stack .face + .face{margin-left:-10px}
+  .faces p{font-size:13px;line-height:1.35;color:var(--mute)}
+  .faces p b{color:var(--ink);font-weight:600}
+  .faces u{color:var(--blue);text-underline-offset:3px}
+
+  /* ---------- current state (posisi diukur dari index.html di 375px) ---------- */
+  .m.now > *{position:absolute}
+  .now .m-nav{left:20px;right:20px;top:0;height:88px}
+  .now .pill.sm{min-height:36px}
+  .now .m-h1{left:20px;top:96px;margin:0;font-size:52px}
+  .now .m-role{left:20px;top:196px;margin:0;font-size:24px;white-space:nowrap}
+  .now .ghost{left:50%;top:348px;transform:translateX(-50%);font-weight:800;font-size:112px;line-height:.8;letter-spacing:-.03em;white-space:nowrap;color:rgba(33,80,214,.09)}
+  .now .ph{right:20px;top:273px;height:358px}
+  .now .pill.cta{left:22px;top:514px;min-height:48px;padding:0 24px;font-size:15px}
+  .now .m-floor{left:0;right:0;top:590px;margin:0;border-top:0}
+  .now .m-floor p{font-size:17px}
+
+  /* ---------- desktop sketch (skala ikut lebar, semua ukuran dalam cqw) ---------- */
+  .d-scroll{overflow-x:auto;border-radius:14px}
+  .d{position:relative;min-width:720px;aspect-ratio:16/9.4;container-type:inline-size;overflow:hidden;border:1px solid var(--line);border-radius:14px;
+     background:linear-gradient(180deg,#fff 0%,#fff 38%,#eeeef2 72%,#e2e2e8 100%)}
+  .d > *{position:absolute}
+  .d-nav{left:4cqw;right:4cqw;top:0;height:7.5cqw;display:flex;align-items:center;gap:2.4cqw}
+  .d-logo{font-style:italic;font-weight:300;font-size:1.9cqw;margin-right:auto}
+  .d-links{display:flex;gap:2cqw}
+  .d-links i{display:block;width:6cqw;height:.8cqw;border-radius:2px;background:var(--fill2)}
+  .d-pill{display:inline-flex;align-items:center;gap:.6cqw;background:var(--blue);color:#fff;border-radius:999px;font-size:1.35cqw;font-weight:500;padding:1cqw 1.8cqw;white-space:nowrap;line-height:1.2}
+  .d-pill.line{background:#fff;color:var(--ink);border:1px solid var(--line)}
+  .d-h1{left:4cqw;top:10.5cqw;font-style:italic;font-weight:300;font-size:6.2cqw;line-height:.92;letter-spacing:-.035em}
+  .d-ghost{left:50%;top:46%;transform:translate(-50%,-50%);font-weight:800;font-size:13cqw;line-height:.8;letter-spacing:-.03em;white-space:nowrap;color:rgba(33,80,214,.07)}
+  .d .ph{left:50%;transform:translateX(-46%);bottom:0;height:46cqw}
+  .d .ph span{font-size:1.2cqw}
+  .d-role{right:4cqw;bottom:4cqw;text-align:right;font-weight:800;text-transform:uppercase;font-size:3.8cqw;line-height:.95;letter-spacing:-.02em}
+  .d-lede{left:4cqw;bottom:4cqw;width:25cqw;font-size:1.45cqw;line-height:1.45}
+  .d-sub{font-size:1.5cqw;line-height:1.45;color:var(--mute)}
+  .d-proof{font-size:1.35cqw;color:var(--mute)}
+  .d-proof b{color:var(--ink);font-weight:600}
+  .d .card{border-radius:1.2cqw;padding:1.6cqw}
+  .d .quote{font-size:1.5cqw}
+  .d .who{gap:1cqw;margin-top:1.2cqw}
+  .d .face{width:3.4cqw;height:3.4cqw}
+  .d .who b{font-size:1.35cqw}
+  .d .who small{font-size:1.2cqw}
+
+  .dB-path{left:0;right:0;bottom:0;height:11.5cqw;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));column-gap:1.4cqw;padding:1.2cqw 4cqw 0;background:#fff;border-top:1px solid var(--line)}
+  .dB-path li{position:relative;min-width:0}
+  .dB-path i{display:block;font-style:italic;font-weight:300;font-size:1.8cqw;line-height:1;letter-spacing:-.02em}
+  .dB-path .dot{position:relative;z-index:1;display:block;width:1.2cqw;height:1.2cqw;border-radius:50%;border:.22cqw solid var(--ink);background:#fff;margin:.9cqw 0}
+  .dB-path li::after{content:"";position:absolute;left:1.2cqw;right:-1.4cqw;top:3.3cqw;border-top:.22cqw solid #9a9ba3}
+  .dB-path li.is-now::after{right:0;border-top-style:dashed;border-top-color:var(--blue)}
+  .dB-path li.is-now i{color:var(--blue)}
+  .dB-path li.is-now .dot{background:var(--blue);border-color:var(--blue)}
+  .dB-path b{display:block;font-size:1.35cqw;font-weight:650;line-height:1.25}
+  .dB-path small{display:block;font-size:1.2cqw;color:var(--mute);line-height:1.3}
+
+  .dC-facts{right:4cqw;top:10.5cqw;width:21cqw;display:grid}
+  .dC-facts div{display:flex;flex-direction:column-reverse;gap:.3cqw;padding:1cqw 0;border-top:1px solid var(--line)}
+  .dC-facts dd{font-style:italic;font-weight:300;font-size:3.8cqw;line-height:1;letter-spacing:-.03em}
+  .dC-facts dt{font-size:1.3cqw;color:var(--mute)}
+  .dC-faces{display:flex;align-items:center;gap:1.2cqw}
+  .dC-faces .face{width:3.4cqw;height:3.4cqw}
+  .dC-faces .face + .face{margin-left:-1cqw}
+  .dC-faces p{font-size:1.3cqw;color:var(--mute);line-height:1.35}
+  .dC-faces p b{color:var(--ink)}
+  .dC-faces u{color:var(--blue)}
+
+  /* ---------- iterasi 2: C + review ---------- */
+  /* cincin biru = wajah yang kutipannya sedang tampil (motif dari section "Kata mereka") */
+  .face.on{position:relative;z-index:1;box-shadow:0 0 0 2px #fff,0 0 0 4px var(--blue)}
+  .m-h1.one{font-size:40px;white-space:nowrap}
+
+  .c1-stage{position:relative;height:250px;margin-top:12px}
+  .c1-stage .ph{position:absolute;right:-8px;bottom:0;height:100%}
+  .c1-stage .card{position:absolute;left:0;bottom:24px;width:200px}
+  .c1-stage .quote{font-size:13.5px}
+
+  .c2-stage,.c3-stage{margin-top:12px;display:flex;justify-content:center}
+  .c2-stage{height:210px}
+  .c3-stage{height:190px}
+  .c2-stage .ph,.c3-stage .ph{height:100%}
+  .c2-quote{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+  .c2-quote .face{width:40px;height:40px}
+  .c2-quote .quote{font-size:14px}
+  .c2-quote small,.bubble small{display:block;font-size:12px;line-height:1.35;color:var(--mute);margin-top:4px}
+  .c2-quote small b,.bubble small b{color:var(--ink);font-weight:600}
+  .cta-row{display:flex;align-items:center;gap:12px;margin-top:14px}
+  .cta-row p{font-size:12.5px;line-height:1.35;color:var(--mute)}
+  .cta-row p b{color:var(--ink);font-weight:600}
+
+  .bubble{position:relative;margin-top:12px;background:var(--fill);border-radius:14px;padding:11px 14px}
+  .bubble::after{content:"";position:absolute;left:var(--tail,15px);bottom:-7px;width:14px;height:14px;background:var(--fill);transform:rotate(45deg)}
+  .bubble .quote{font-size:14px}
+  .tabs{display:flex;align-items:center;gap:2px;margin-top:10px}
+  .tabs .t{flex:none;display:grid;place-items:center;width:44px;height:44px}
+  .tabs .t .face{width:36px;height:36px;border:0}
+  .tabs p{margin-left:8px;font-size:12.5px;line-height:1.3;color:var(--mute)}
+  .tabs p b{color:var(--ink);font-weight:600}
+
+  .dC2-quote{left:4cqw;bottom:4cqw;width:27cqw;display:grid;grid-template-columns:4cqw minmax(0,1fr);gap:1.2cqw;padding-top:1.4cqw;border-top:1px solid var(--line)}
+  .dC2-quote .face{width:4cqw;height:4cqw}
+  .dC2-quote .quote{font-size:1.45cqw}
+  .dC2-quote small{display:block;font-size:1.2cqw;color:var(--mute);margin-top:.5cqw}
+  .dC2-quote small b{color:var(--ink)}
+  .d .bubble{margin:0;border-radius:1.2cqw;padding:1.2cqw 1.5cqw;--tail:1.6cqw}
+  .d .bubble::after{width:1.4cqw;height:1.4cqw;bottom:-.7cqw}
+  .d .bubble .quote{font-size:1.45cqw}
+  .d .bubble small{font-size:1.2cqw;margin-top:.4cqw}
+  .d .tabs{gap:.3cqw;margin-top:1.4cqw}
+  .d .tabs .t{width:4.4cqw;height:4.4cqw}
+  .d .tabs .t .face{width:3.6cqw;height:3.6cqw}
+  .d .tabs p{font-size:1.25cqw;margin-left:1cqw}
+
+  @media (max-width:960px){
+    .row{grid-template-columns:minmax(0,1fr)}
+    .row > figure:first-child{justify-self:center;max-width:100%}
+    .notes{grid-template-columns:minmax(0,1fr)}
+  }
+</style>
+</head>
+<body>
+<header class="wrap page-head">
+  <h1>Hero: 3 variasi (wireframe)</h1>
+  <p>Fokusnya mobile. Garis merah putus-putus di setiap HP = batas layar ±670px (iPhone di Safari, sama seperti screenshot). Semua yang penting harus ada di atas garis itu. Angka merah = nomor temuan di <code>anti-slop/audit-001-2026-12-10.md</code>.</p>
+  <p>Iterasi 2: C dipilih, lalu digabung dengan satu review asli. Ada tiga cara gabungnya: C1, C2, C3.</p>
+  <p>Ini gambar, bukan halaman jadi: tombol di dalam frame belum bisa diklik. Semua teks dan angka diambil dari PRODUCT.md dan review ADPList yang sudah ada di <code>index.html</code>.</p>
+  <nav class="jump" aria-label="Lompat ke variasi">
+    <a href="#sekarang">Sekarang</a>
+    <a href="#variasi-a">A · Kata orang lain dulu</a>
+    <a href="#variasi-b">B · Jalan yang udah dilewatin</a>
+    <a href="#variasi-c">C · Fakta singkat</a>
+    <a href="#variasi-c1">C1 · Review di foto</a>
+    <a href="#variasi-c2">C2 · Satu suara di lantai</a>
+    <a href="#variasi-c3">C3 · Pilih wajah</a>
+    <a href="#saran">Saran</a>
+  </nav>
+</header>
+
+<main>
+  <!-- ================= SEKARANG ================= -->
+  <section id="sekarang" aria-labelledby="sekarang-t">
+    <div class="wrap">
+      <h2 id="sekarang-t">Sekarang: kenapa kerasa kepotong dan polos</h2>
+      <p class="idea">Posisi elemen diukur langsung dari <code>index.html</code> di layar 375px.</p>
+      <div class="row">
+        <figure class="mob" tabindex="0" aria-label="Frame HP 375px, bisa digeser kalau layarmu sempit">
+          <figcaption>Mobile 375px · kondisi sekarang</figcaption>
+          <div class="m now">
+            <div class="m-nav"><span class="m-logo">Ihsan Satriawan</span><span class="pill sm">Ngobrol yuk</span></div>
+            <span class="pin" style="right:6px;top:8px">2</span>
+            <p class="m-h1">HALO,<br>INI IHSAN</p>
+            <p class="m-role">Teman ngobrol karir</p>
+            <span class="pin" style="left:306px;top:198px">6</span>
+            <div class="ghost" aria-hidden="true">SINI CERITA</div>
+            <span class="pin" style="left:6px;top:372px">1</span>
+            <div class="ph"><span>FOTO CUTOUT · blur saat muncul</span></div>
+            <span class="pin" style="right:30px;top:300px">4</span>
+            <span class="pill cta">Ajak ngobrol →</span>
+            <div class="m-floor">
+              <p>Pernah di posisi engineer yang bingung, pernah juga pegang 20+ engineer dan bantu tim tumbuh. Jadi masalahnya bisa dilihat dari dua sisi. Yuk, kita ngobrol bareng dulu, siapa tahu bisa membantu 😉</p>
+              <div class="follow">Kenalan dulu di <span class="pill line" style="min-height:40px">LinkedIn</span><span class="pin" style="position:static">3</span></div>
+            </div>
+            <span class="pin" style="left:2px;top:658px">5</span>
+            <div class="fold"><span>batas layar ±670px</span></div>
+          </div>
+        </figure>
+        <div class="side">
+          <ol class="issues">
+            <li><span class="pin">1</span><span><b>"SINI CERITA" kepotong jadi "NI CERIT".</b> Teksnya 618px, layarnya 375px.</span></li>
+            <li><span class="pin">2</span><span><b>Tombol nav cuma 36px</b> (minimal 44px), dan di layar 320px keluar dari pinggir.</span></li>
+            <li><span class="pin">3</span><span><b>Link LinkedIn cuma 40px.</b></span></li>
+            <li><span class="pin">4</span><span><b>Foto muncul dengan blur 8px</b> selama 1,2 detik, belum ada alasan tertulis.</span></li>
+            <li><span class="pin">5</span><span><b>Lede putus di batas layar:</b> yang kebaca cuma "Pernah di posisi engineer yang bingung, pernah juga pegang 20+".</span></li>
+            <li><span class="pin">6</span><span><b>Belum ada alasan buat percaya</b> di layar pertama: Tokopedia, TikTok Shop, review, dan rating semua ada di bawah.</span></li>
+          </ol>
+        </div>
+      </div>
+      <ul class="same" aria-label="Perubahan yang sama di ketiga variasi">
+        <li><b>Ghost word disembunyikan di mobile</b>Tetap ada di desktop, tempatnya cukup. Beresin #1.</li>
+        <li><b>Tombol nav 44px, muat di 320px</b>Logo 20px, padding tombol 16px. Beresin #2.</li>
+        <li><b>Hero statis</b>Foto langsung tajam, tanpa blur. Beresin #4.</li>
+        <li><b>Tombol bawa harga</b>"Ajak ngobrol · Rp50.000", biar langsung jelas cuma traktir kopi.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= A ================= -->
+  <section id="variasi-a" aria-labelledby="a-t">
+    <div class="wrap">
+      <h2 id="a-t">A. Kata orang lain dulu</h2>
+      <p class="idea">Satu review asli langsung nempel di foto. Orang baru lebih gampang percaya kata orang lain daripada kata Ihsan sendiri.</p>
+      <div class="row">
+        <figure class="mob" tabindex="0" aria-label="Frame HP 375px, bisa digeser kalau layarmu sempit">
+          <figcaption>Mobile 375px</figcaption>
+          <div class="m">
+            <div class="m-nav"><span class="m-logo">Ihsan Satriawan</span><span class="pill sm">Ngobrol yuk</span></div>
+            <p class="m-h1">HALO,<br>INI IHSAN</p>
+            <p class="m-role">Teman ngobrol karir</p>
+            <p class="m-sub">Engineering Manager,<br>ex-Tokopedia &amp; TikTok Shop</p>
+            <div class="a-stage">
+              <div class="ph"><span>FOTO CUTOUT</span></div>
+              <div class="card">
+                <p class="quote">“He's an amazing listener … instead of just handing out generic advice.”</p>
+                <div class="who"><span class="face" aria-hidden="true"></span><span><b>Evan Roy</b><small>Technical Trainer · Shopee</small></span></div>
+              </div>
+            </div>
+            <div class="m-cta"><span class="pill">Ajak ngobrol · Rp50.000 →</span></div>
+            <p class="m-proof"><span class="star" aria-hidden="true">★</span> <b>4.6/5</b> dari 16 rating di ADPList · <u>baca semua</u></p>
+            <div class="fold"><span>batas layar ±670px</span></div>
+            <div class="m-floor">
+              <p>Pernah di posisi engineer yang bingung, pernah juga pegang 20+ engineer. Jadi masalahnya bisa dilihat dari dua sisi.</p>
+              <div class="follow">Kenalan dulu di <span class="pill line">LinkedIn</span></div>
+            </div>
+          </div>
+        </figure>
+        <div class="side">
+          <figure>
+            <figcaption>Desktop (sketsa, geser kalau layarmu sempit)</figcaption>
+            <div class="d-scroll" tabindex="0" role="region" aria-label="Sketsa desktop variasi A, bisa digeser">
+              <div class="d">
+                <div class="d-nav"><span class="d-logo">Ihsan Satriawan</span><span class="d-links" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="d-pill">Ngobrol yuk</span></div>
+                <div class="d-ghost" aria-hidden="true">SINI CERITA</div>
+                <div class="ph"><span>FOTO CUTOUT</span></div>
+                <p class="d-h1">HALO,<br>INI IHSAN</p>
+                <p class="d-sub" style="left:4cqw;top:23.6cqw">Engineering Manager, ex-Tokopedia &amp; TikTok Shop</p>
+                <span class="d-pill" style="left:4cqw;top:27.6cqw">Ajak ngobrol · Rp50.000 →</span>
+                <p class="d-proof" style="left:4cqw;top:33.6cqw"><span class="star" aria-hidden="true">★</span> <b>4.6/5</b> dari 16 rating di ADPList</p>
+                <div class="card" style="right:4cqw;top:10cqw;width:27cqw">
+                  <p class="quote">“He's an amazing listener … instead of just handing out generic advice.”</p>
+                  <div class="who"><span class="face" aria-hidden="true"></span><span><b>Evan Roy</b><small>Technical Trainer · Shopee</small></span></div>
+                </div>
+                <p class="d-lede">Pernah di posisi engineer yang bingung, pernah juga pegang 20+ engineer. Jadi masalahnya bisa dilihat dari dua sisi.</p>
+                <p class="d-role">Teman<br>ngobrol<br>karir</p>
+              </div>
+            </div>
+          </figure>
+          <div class="notes">
+            <div><h3>Isi asli dari</h3><p>Kutipan Evan Roy (5★, Shopee), verbatim, bagian tengah dipotong pakai "…". Rating 4.6/5 dari 16 rating, PRODUCT.md.</p></div>
+            <div><h3>Yang berubah</h3><p>Blok "Kenalan dulu di" di kanan atas diganti kartu review. LinkedIn turun ke bawah lede.</p></div>
+            <div><h3>Plus</h3><ul><li>Paling cepat bangun rasa percaya.</li><li>Nyambung ke section "Kata mereka" yang udah ada.</li></ul></div>
+            <div><h3>Minus</h3><ul><li>Kartu nutup sebagian badan di foto.</li><li>Kutipannya bahasa Inggris, halamannya bahasa Indonesia. Bisa ganti ke review Vicky (bahasa Indonesia).</li></ul></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= B ================= -->
+  <section id="variasi-b" aria-labelledby="b-t">
+    <div class="wrap">
+      <h2 id="b-t">B. Jalan yang udah dilewatin</h2>
+      <p class="idea">Jejak karir versi mini jadi "lantai" tempat foto berdiri. Pakai motif timeline yang udah jadi ciri halaman ini, jadi orang langsung lihat: dari engineer sampai Engineering Manager.</p>
+      <div class="row">
+        <figure class="mob" tabindex="0" aria-label="Frame HP 375px, bisa digeser kalau layarmu sempit">
+          <figcaption>Mobile 375px</figcaption>
+          <div class="m">
+            <div class="m-nav"><span class="m-logo">Ihsan Satriawan</span><span class="pill sm">Ngobrol yuk</span></div>
+            <p class="m-h1">HALO,<br>INI IHSAN</p>
+            <p class="m-role">Teman ngobrol karir</p>
+            <p class="m-sub ink">Pernah di posisi engineer yang bingung, pernah juga pegang 20+ engineer.</p>
+            <div class="b-stage"><div class="ph"><span>FOTO CUTOUT</span></div></div>
+            <div class="b-floor">
+              <ol class="b-path" aria-label="Jejak karir">
+                <li><i>2015</i><span class="dot" aria-hidden="true"></span><b>HijUp</b><small>Engineer</small></li>
+                <li><i>2019</i><span class="dot" aria-hidden="true"></span><b>Tokopedia</b><small>Team Lead</small></li>
+                <li><i>2021</i><span class="dot" aria-hidden="true"></span><b>Tokopedia</b><small>Eng. Manager</small></li>
+                <li><i>2024</i><span class="dot" aria-hidden="true"></span><b>TikTok Shop</b><small>R&amp;D Engineer</small></li>
+              </ol>
+              <div class="m-cta"><span class="pill">Ajak ngobrol · Rp50.000 →</span></div>
+            </div>
+            <div class="fold"><span>batas layar ±670px</span></div>
+            <div class="m-floor" style="margin-top:0">
+              <p>Sekarang: on a mission to become an AI Native Engineer. Masih ngoding tiap hari.</p>
+              <div class="follow">Kenalan dulu di <span class="pill line">LinkedIn</span></div>
+            </div>
+          </div>
+        </figure>
+        <div class="side">
+          <figure>
+            <figcaption>Desktop (sketsa, geser kalau layarmu sempit)</figcaption>
+            <div class="d-scroll" tabindex="0" role="region" aria-label="Sketsa desktop variasi B, bisa digeser">
+              <div class="d">
+                <div class="d-nav"><span class="d-logo">Ihsan Satriawan</span><span class="d-links" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="d-pill">Ngobrol yuk</span></div>
+                <div class="d-ghost" aria-hidden="true" style="top:40%">SINI CERITA</div>
+                <div class="ph" style="bottom:11.5cqw;height:38cqw"><span>FOTO CUTOUT</span></div>
+                <p class="d-h1">HALO,<br>INI IHSAN</p>
+                <p class="d-sub" style="left:4cqw;top:23.6cqw;width:26cqw;color:var(--ink)">Pernah di posisi engineer yang bingung, pernah juga pegang 20+ engineer.</p>
+                <span class="d-pill" style="left:4cqw;top:31cqw">Ajak ngobrol · Rp50.000 →</span>
+                <div style="right:4cqw;top:10.5cqw;width:22cqw;text-align:right">
+                  <p class="d-sub" style="color:var(--ink);font-weight:500">Kenalan dulu di <span class="d-pill line" style="position:static">LinkedIn</span></p>
+                </div>
+                <p class="d-role" style="bottom:auto;top:19cqw">Teman<br>ngobrol<br>karir</p>
+                <ol class="dB-path" aria-label="Jejak karir">
+                  <li><i>2015</i><span class="dot" aria-hidden="true"></span><b>HijUp</b><small>Software Engineer</small></li>
+                  <li><i>2017</i><span class="dot" aria-hidden="true"></span><b>Tokopedia</b><small>Engineer, lalu Senior</small></li>
+                  <li><i>2019</i><span class="dot" aria-hidden="true"></span><b>Tokopedia</b><small>Team Lead</small></li>
+                  <li><i>2021</i><span class="dot" aria-hidden="true"></span><b>Tokopedia</b><small>Engineering Manager</small></li>
+                  <li><i>2024</i><span class="dot" aria-hidden="true"></span><b>TikTok Shop</b><small>R&amp;D Engineer</small></li>
+                  <li class="is-now"><i>Sekarang</i><span class="dot" aria-hidden="true"></span><b>AI Native Engineer</b><small>Buka sesi ngobrol</small></li>
+                </ol>
+              </div>
+            </div>
+          </figure>
+          <div class="notes">
+            <div><h3>Isi asli dari</h3><p>Career path di PRODUCT.md dan section "Jalan yang udah dilewatin". Di mobile cuma 4 titik biar label muat di 375px.</p></div>
+            <div><h3>Yang berubah</h3><p>Lede pindah ke atas foto (versi pendek). "Sekarang" pindah ke bawah, tepat di bawah batas layar.</p></div>
+            <div><h3>Plus</h3><ul><li>Paling "Ihsan banget": jejaknya cuma punya Ihsan.</li><li>"Pernah di dua sisi" kebukti tanpa harus baca paragraf.</li></ul></div>
+            <div><h3>Minus</h3><ul><li>Belum ada suara orang lain di layar pertama.</li><li>Timeline jadi muncul dua kali (hero dan section Perjalanan). Section bawah bisa fokus ke "Bisa ngobrolin".</li></ul></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= C ================= -->
+  <section id="variasi-c" aria-labelledby="c-t">
+    <div class="wrap">
+      <h2 id="c-t">C. Fakta singkat + wajah reviewer</h2>
+      <p class="idea">Tiga angka asli, lima wajah orang yang udah ngobrol, dan harga di tombol. Semua alasan buat klik ada di satu layar.</p>
+      <div class="row">
+        <figure class="mob" tabindex="0" aria-label="Frame HP 375px, bisa digeser kalau layarmu sempit">
+          <figcaption>Mobile 375px</figcaption>
+          <div class="m">
+            <div class="m-nav"><span class="m-logo">Ihsan Satriawan</span><span class="pill sm">Ngobrol yuk</span></div>
+            <p class="m-h1">HALO,<br>INI IHSAN</p>
+            <p class="m-role">Teman ngobrol karir</p>
+            <div class="c-stage"><div class="ph"><span>FOTO CUTOUT</span></div></div>
+            <div class="c-floor">
+              <dl class="c-facts">
+                <div><dt>tahun ngoprek frontend</dt><dd>10+</dd></div>
+                <div><dt>engineer pernah dipimpin</dt><dd>20+</dd></div>
+                <div><dt>mentor di ADPList</dt><dd>Top 1%</dd></div>
+              </dl>
+              <div class="faces">
+                <span class="stack" aria-hidden="true"><span class="face"></span><span class="face"></span><span class="face"></span><span class="face"></span><span class="face"></span></span>
+                <p><span class="star" aria-hidden="true">★</span> <b>4.6/5</b> dari 16 rating ADPList<br><u>baca ceritanya</u></p>
+              </div>
+              <div class="m-cta" style="margin-top:14px"><span class="pill">Ajak ngobrol · Rp50.000 →</span></div>
+            </div>
+            <div class="fold"><span>batas layar ±670px</span></div>
+            <div class="m-floor" style="margin-top:0">
+              <p>Pernah di posisi engineer yang bingung, pernah juga pegang 20+ engineer, ex-Tokopedia &amp; TikTok Shop.</p>
+              <div class="follow">Kenalan dulu di <span class="pill line">LinkedIn</span></div>
+            </div>
+          </div>
+        </figure>
+        <div class="side">
+          <figure>
+            <figcaption>Desktop (sketsa, geser kalau layarmu sempit)</figcaption>
+            <div class="d-scroll" tabindex="0" role="region" aria-label="Sketsa desktop variasi C, bisa digeser">
+              <div class="d">
+                <div class="d-nav"><span class="d-logo">Ihsan Satriawan</span><span class="d-links" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="d-pill">Ngobrol yuk</span></div>
+                <div class="d-ghost" aria-hidden="true">SINI CERITA</div>
+                <div class="ph"><span>FOTO CUTOUT</span></div>
+                <p class="d-h1">HALO,<br>INI IHSAN</p>
+                <p class="d-role" style="left:4cqw;right:auto;bottom:auto;top:23.4cqw;text-align:left;font-size:2.4cqw">Teman ngobrol karir</p>
+                <span class="d-pill" style="left:4cqw;top:28cqw">Ajak ngobrol · Rp50.000 →</span>
+                <div class="dC-faces" style="left:4cqw;top:34.4cqw">
+                  <span class="stack" aria-hidden="true" style="display:flex"><span class="face"></span><span class="face"></span><span class="face"></span><span class="face"></span><span class="face"></span></span>
+                  <p><span class="star" aria-hidden="true">★</span> <b>4.6/5</b> dari 16 rating ADPList<br><u>baca ceritanya</u></p>
+                </div>
+                <dl class="dC-facts">
+                  <div><dt>tahun ngoprek frontend di Tokopedia &amp; TikTok Shop</dt><dd>10+</dd></div>
+                  <div><dt>engineer pernah dipimpin</dt><dd>20+</dd></div>
+                  <div><dt>Engineering Mentor di ADPList</dt><dd>Top 1%</dd></div>
+                </dl>
+                <p class="d-lede">Pernah di posisi engineer yang bingung, pernah juga pegang 20+ engineer. Jadi masalahnya bisa dilihat dari dua sisi.</p>
+              </div>
+            </div>
+          </figure>
+          <div class="notes">
+            <div><h3>Isi asli dari</h3><p>10+ tahun, 20+ engineer, Top 1% (Agustus 2026), 4.6/5 dari 16 rating: PRODUCT.md. Wajah dari <code>assets/reviewers/</code>.</p></div>
+            <div><h3>Yang berubah</h3><p>Stats row di section "Kata mereka" perlu dikurangi, biar angka yang sama nggak muncul dua kali.</p></div>
+            <div><h3>Plus</h3><ul><li>Paling lengkap: siapa, bukti, harga, tombol.</li><li>Wajah reviewer jadi jalan pintas ke section review.</li></ul></div>
+            <div><h3>Minus</h3><ul><li>Foto paling kecil (220px), muka jadi kecil.</li><li>Polanya paling dekat ke template "hero + angka", jadi paling kurang punya karakter.</li></ul></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= C1 ================= -->
+  <section id="variasi-c1" aria-labelledby="c1-t">
+    <div class="wrap">
+      <h2 id="c1-t">C1. Review nempel di foto</h2>
+      <p class="idea">Semua isi C tetap. Satu review asli ditaruh di ruang kosong di samping foto, dan wajah reviewer-nya di tumpukan wajah dikasih cincin biru, jadi kelihatan kutipan itu punya siapa.</p>
+      <div class="row">
+        <figure class="mob" tabindex="0" aria-label="Frame HP 375px, bisa digeser kalau layarmu sempit">
+          <figcaption>Mobile 375px</figcaption>
+          <div class="m">
+            <div class="m-nav"><span class="m-logo">Ihsan Satriawan</span><span class="pill sm">Ngobrol yuk</span></div>
+            <p class="m-h1">HALO,<br>INI IHSAN</p>
+            <p class="m-role">Teman ngobrol karir</p>
+            <p class="m-sub">ex-Tokopedia &amp; TikTok Shop</p>
+            <div class="c1-stage">
+              <div class="ph"><span>FOTO CUTOUT</span></div>
+              <div class="card">
+                <p class="quote">“He's an amazing listener … instead of just handing out generic advice.”</p>
+                <div class="who"><span class="face on" aria-hidden="true"></span><span><b>Evan Roy</b><small>Technical Trainer · Shopee</small></span></div>
+              </div>
+            </div>
+            <div class="c-floor">
+              <dl class="c-facts">
+                <div><dt>tahun ngoprek frontend</dt><dd>10+</dd></div>
+                <div><dt>engineer pernah dipimpin</dt><dd>20+</dd></div>
+                <div><dt>mentor di ADPList</dt><dd>Top 1%</dd></div>
+              </dl>
+              <div class="faces">
+                <span class="stack" aria-hidden="true"><span class="face on"></span><span class="face"></span><span class="face"></span><span class="face"></span><span class="face"></span></span>
+                <p><span class="star" aria-hidden="true">★</span> <b>4.6/5</b> dari 16 rating ADPList<br><u>baca ceritanya</u></p>
+              </div>
+              <div class="m-cta" style="margin-top:14px"><span class="pill">Ajak ngobrol · Rp50.000 →</span></div>
+            </div>
+            <div class="fold"><span>batas layar ±670px</span></div>
+            <div class="m-floor" style="margin-top:0">
+              <p>Pernah di posisi engineer yang bingung, pernah juga pegang 20+ engineer. Jadi masalahnya bisa dilihat dari dua sisi.</p>
+              <div class="follow">Kenalan dulu di <span class="pill line">LinkedIn</span></div>
+            </div>
+          </div>
+        </figure>
+        <div class="side">
+          <figure>
+            <figcaption>Desktop (sketsa, geser kalau layarmu sempit)</figcaption>
+            <div class="d-scroll" tabindex="0" role="region" aria-label="Sketsa desktop variasi C1, bisa digeser">
+              <div class="d">
+                <div class="d-nav"><span class="d-logo">Ihsan Satriawan</span><span class="d-links" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="d-pill">Ngobrol yuk</span></div>
+                <div class="d-ghost" aria-hidden="true">SINI CERITA</div>
+                <div class="ph"><span>FOTO CUTOUT</span></div>
+                <p class="d-h1">HALO,<br>INI IHSAN</p>
+                <p class="d-role" style="left:4cqw;right:auto;bottom:auto;top:23.4cqw;text-align:left;font-size:2.4cqw">Teman ngobrol karir</p>
+                <span class="d-pill" style="left:4cqw;top:28cqw">Ajak ngobrol · Rp50.000 →</span>
+                <div class="dC-faces" style="left:4cqw;top:34.4cqw">
+                  <span class="stack" aria-hidden="true" style="display:flex"><span class="face on"></span><span class="face"></span><span class="face"></span><span class="face"></span><span class="face"></span></span>
+                  <p><span class="star" aria-hidden="true">★</span> <b>4.6/5</b> dari 16 rating ADPList<br><u>baca ceritanya</u></p>
+                </div>
+                <dl class="dC-facts">
+                  <div><dt>tahun ngoprek frontend di Tokopedia &amp; TikTok Shop</dt><dd>10+</dd></div>
+                  <div><dt>engineer pernah dipimpin</dt><dd>20+</dd></div>
+                  <div><dt>Engineering Mentor di ADPList</dt><dd>Top 1%</dd></div>
+                </dl>
+                <p class="d-lede">Pernah di posisi engineer yang bingung, pernah juga pegang 20+ engineer. Jadi masalahnya bisa dilihat dari dua sisi.</p>
+                <div class="card" style="right:4cqw;bottom:4cqw;width:25cqw">
+                  <p class="quote">“He's an amazing listener … instead of just handing out generic advice.”</p>
+                  <div class="who"><span class="face on" aria-hidden="true"></span><span><b>Evan Roy</b><small>Technical Trainer · Shopee</small></span></div>
+                </div>
+              </div>
+            </div>
+          </figure>
+          <div class="notes">
+            <div><h3>Isi asli dari</h3><p>Kutipan Evan Roy (5★, Shopee), verbatim, bagian tengah dipotong pakai "…". Angka dan rating dari PRODUCT.md.</p></div>
+            <div><h3>Yang berubah dari C</h3><p>Foto naik dari 220px ke 250px. Ada baris "ex-Tokopedia &amp; TikTok Shop" di bawah role, karena di C versi mobile nama perusahaan belum muncul di layar pertama.</p></div>
+            <div><h3>Plus</h3><ul><li>Tidak ada yang dibuang dari C.</li><li>Kutipan nempel ke foto, jadi kebacanya "orang lain ngomongin dia".</li><li>"baca ceritanya" bisa langsung buka review Evan di section "Kata mereka".</li></ul></div>
+            <div><h3>Minus</h3><ul><li>Layar pertama paling padat.</li><li>Kartu nutup lengan kiri di foto.</li><li>Kutipan bahasa Inggris. Bisa ganti ke punya Vicky, tapi kartunya jadi 4 baris dan nutup dagu.</li></ul></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= C2 ================= -->
+  <section id="variasi-c2" aria-labelledby="c2-t">
+    <div class="wrap">
+      <h2 id="c2-t">C2. Satu suara di lantai</h2>
+      <p class="idea">Tumpukan 5 wajah diganti satu review yang bisa dibaca utuh, ditaruh di bawah angka. Urutan bacanya: siapa (nama, foto), angka, kata orang lain, lalu tombol.</p>
+      <div class="row">
+        <figure class="mob" tabindex="0" aria-label="Frame HP 375px, bisa digeser kalau layarmu sempit">
+          <figcaption>Mobile 375px</figcaption>
+          <div class="m">
+            <div class="m-nav"><span class="m-logo">Ihsan Satriawan</span><span class="pill sm">Ngobrol yuk</span></div>
+            <p class="m-h1">HALO,<br>INI IHSAN</p>
+            <p class="m-role">Teman ngobrol karir</p>
+            <p class="m-sub">ex-Tokopedia &amp; TikTok Shop</p>
+            <div class="c2-stage"><div class="ph"><span>FOTO CUTOUT</span></div></div>
+            <div class="c-floor">
+              <dl class="c-facts">
+                <div><dt>tahun ngoprek frontend</dt><dd>10+</dd></div>
+                <div><dt>engineer pernah dipimpin</dt><dd>20+</dd></div>
+                <div><dt>mentor di ADPList</dt><dd>Top 1%</dd></div>
+              </dl>
+              <div class="c2-quote">
+                <span class="face on" aria-hidden="true"></span>
+                <div>
+                  <p class="quote">“… menjawab keresahan sebagai seorang software engineer sekarang di era AI …”</p>
+                  <small><b>Vicky Hermawan</b> · Frontend Engineer, Alami</small>
+                </div>
+              </div>
+              <div class="cta-row">
+                <span class="pill">Ajak ngobrol · Rp50.000 →</span>
+                <p><span class="star" aria-hidden="true">★</span> <b>4.6/5</b><br>dari 16 rating</p>
+              </div>
+            </div>
+            <div class="fold"><span>batas layar ±670px</span></div>
+            <div class="m-floor" style="margin-top:0">
+              <p>Pernah di posisi engineer yang bingung, pernah juga pegang 20+ engineer. Jadi masalahnya bisa dilihat dari dua sisi.</p>
+              <div class="follow">Kenalan dulu di <span class="pill line">LinkedIn</span></div>
+            </div>
+          </div>
+        </figure>
+        <div class="side">
+          <figure>
+            <figcaption>Desktop (sketsa, geser kalau layarmu sempit)</figcaption>
+            <div class="d-scroll" tabindex="0" role="region" aria-label="Sketsa desktop variasi C2, bisa digeser">
+              <div class="d">
+                <div class="d-nav"><span class="d-logo">Ihsan Satriawan</span><span class="d-links" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="d-pill">Ngobrol yuk</span></div>
+                <div class="d-ghost" aria-hidden="true">SINI CERITA</div>
+                <div class="ph"><span>FOTO CUTOUT</span></div>
+                <p class="d-h1">HALO,<br>INI IHSAN</p>
+                <p class="d-role" style="left:4cqw;right:auto;bottom:auto;top:23.4cqw;text-align:left;font-size:2.4cqw">Teman ngobrol karir</p>
+                <span class="d-pill" style="left:4cqw;top:28cqw">Ajak ngobrol · Rp50.000 →</span>
+                <p class="d-proof" style="left:4cqw;top:34cqw"><span class="star" aria-hidden="true">★</span> <b>4.6/5</b> dari 16 rating di ADPList</p>
+                <dl class="dC-facts">
+                  <div><dt>tahun ngoprek frontend di Tokopedia &amp; TikTok Shop</dt><dd>10+</dd></div>
+                  <div><dt>engineer pernah dipimpin</dt><dd>20+</dd></div>
+                  <div><dt>Engineering Mentor di ADPList</dt><dd>Top 1%</dd></div>
+                </dl>
+                <div class="dC2-quote">
+                  <span class="face on" aria-hidden="true"></span>
+                  <div>
+                    <p class="quote">“Mas Ihsan memberikan insight yang sangat bagus … menjawab keresahan sebagai seorang software engineer sekarang di era AI …”</p>
+                    <small><b>Vicky Hermawan</b> · Frontend Engineer, Alami</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </figure>
+          <div class="notes">
+            <div><h3>Isi asli dari</h3><p>Kutipan Vicky Hermawan (5★, Alami), verbatim, dipotong pakai "…". Nyambung ke kartu topik "Galau jadi engineer di era AI".</p></div>
+            <div><h3>Yang berubah dari C</h3><p>Tumpukan wajah hilang, rating pindah ke samping tombol. Foto turun dari 220px ke 210px. Di desktop, kutipan gantiin posisi lede.</p></div>
+            <div><h3>Plus</h3><ul><li>Paling tenang: satu kutipan bahasa Indonesia yang kebaca jelas.</li><li>Lantai putih jadi satu "blok bukti" yang rapi: angka, lalu suara orang.</li></ul></div>
+            <div><h3>Minus</h3><ul><li>Hilang kesan "banyak orang udah ngobrol" dari 5 wajah.</li><li>Kutipannya dipotong di depan dan belakang, jadi kurang utuh.</li></ul></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= C3 ================= -->
+  <section id="variasi-c3" aria-labelledby="c3-t">
+    <div class="wrap">
+      <h2 id="c3-t">C3. Pilih wajah, baca ceritanya</h2>
+      <p class="idea">Wajah-wajah reviewer jadi tombol. Tap satu wajah, kutipan di gelembung atasnya ganti. Versi mini section "Kata mereka", langsung di layar pertama.</p>
+      <div class="row">
+        <figure class="mob" tabindex="0" aria-label="Frame HP 375px, bisa digeser kalau layarmu sempit">
+          <figcaption>Mobile 375px</figcaption>
+          <div class="m">
+            <div class="m-nav"><span class="m-logo">Ihsan Satriawan</span><span class="pill sm">Ngobrol yuk</span></div>
+            <p class="m-h1 one">HALO, INI IHSAN</p>
+            <p class="m-role">Teman ngobrol karir</p>
+            <p class="m-sub">ex-Tokopedia &amp; TikTok Shop</p>
+            <div class="c3-stage"><div class="ph"><span>FOTO CUTOUT</span></div></div>
+            <div class="c-floor">
+              <dl class="c-facts">
+                <div><dt>tahun ngoprek frontend</dt><dd>10+</dd></div>
+                <div><dt>engineer pernah dipimpin</dt><dd>20+</dd></div>
+                <div><dt>mentor di ADPList</dt><dd>Top 1%</dd></div>
+              </dl>
+              <div class="bubble">
+                <p class="quote">“… provided me with new perspectives on both engineering and management.”</p>
+                <small><b>Johan Sutrisno</b> · Product Engineer, Zero One Group</small>
+              </div>
+              <div class="tabs" aria-hidden="true">
+                <span class="t"><span class="face on"></span></span><span class="t"><span class="face"></span></span><span class="t"><span class="face"></span></span><span class="t"><span class="face"></span></span><span class="t"><span class="face"></span></span>
+                <p><span class="star">★</span> <b>4.6/5</b><br>dari 16 rating</p>
+              </div>
+              <div class="m-cta" style="margin-top:12px"><span class="pill">Ajak ngobrol · Rp50.000 →</span></div>
+            </div>
+            <div class="fold"><span>batas layar ±670px</span></div>
+            <div class="m-floor" style="margin-top:0">
+              <p>Pernah di posisi engineer yang bingung, pernah juga pegang 20+ engineer. Jadi masalahnya bisa dilihat dari dua sisi.</p>
+              <div class="follow">Kenalan dulu di <span class="pill line">LinkedIn</span></div>
+            </div>
+          </div>
+        </figure>
+        <div class="side">
+          <figure>
+            <figcaption>Desktop (sketsa, geser kalau layarmu sempit)</figcaption>
+            <div class="d-scroll" tabindex="0" role="region" aria-label="Sketsa desktop variasi C3, bisa digeser">
+              <div class="d">
+                <div class="d-nav"><span class="d-logo">Ihsan Satriawan</span><span class="d-links" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="d-pill">Ngobrol yuk</span></div>
+                <div class="d-ghost" aria-hidden="true">SINI CERITA</div>
+                <div class="ph"><span>FOTO CUTOUT</span></div>
+                <p class="d-h1">HALO,<br>INI IHSAN</p>
+                <p class="d-role" style="left:4cqw;right:auto;bottom:auto;top:23.4cqw;text-align:left;font-size:2.4cqw">Teman ngobrol karir</p>
+                <span class="d-pill" style="left:4cqw;top:28cqw">Ajak ngobrol · Rp50.000 →</span>
+                <dl class="dC-facts">
+                  <div><dt>tahun ngoprek frontend di Tokopedia &amp; TikTok Shop</dt><dd>10+</dd></div>
+                  <div><dt>engineer pernah dipimpin</dt><dd>20+</dd></div>
+                  <div><dt>Engineering Mentor di ADPList</dt><dd>Top 1%</dd></div>
+                </dl>
+                <div style="left:4cqw;bottom:4cqw;width:29cqw">
+                  <div class="bubble">
+                    <p class="quote">“… provided me with new perspectives on both engineering and management.”</p>
+                    <small><b>Johan Sutrisno</b> · Product Engineer, Zero One Group</small>
+                  </div>
+                  <div class="tabs" aria-hidden="true">
+                    <span class="t"><span class="face on"></span></span><span class="t"><span class="face"></span></span><span class="t"><span class="face"></span></span><span class="t"><span class="face"></span></span><span class="t"><span class="face"></span></span>
+                  </div>
+                  <p class="d-proof" style="margin-top:.8cqw"><span class="star" aria-hidden="true">★</span> <b>4.6/5</b> dari 16 rating ADPList</p>
+                </div>
+              </div>
+            </div>
+          </figure>
+          <div class="notes">
+            <div><h3>Isi asli dari</h3><p>5 reviewer dari section "Kata mereka". Default-nya Johan Sutrisno (5★, Zero One Group), verbatim, dipotong pakai "…".</p></div>
+            <div><h3>Yang berubah dari C</h3><p>"HALO, INI IHSAN" jadi satu baris biar muat. Foto turun ke 190px. Wajah jadi 44px dan tidak numpuk, biar gampang di-tap.</p></div>
+            <div><h3>Plus</h3><ul><li>Banyak review muat di tempat kecil.</li><li>Paling interaktif, orang bisa milih cerita yang mirip dirinya.</li></ul></div>
+            <div><h3>Minus</h3><ul><li>Butuh JS dan state baru di hero, dan ngulang mekanisme section "Kata mereka".</li><li>Kalau tidak ganti sendiri, kebanyakan orang cuma lihat 1 kutipan. Kalau ganti sendiri, hero jadi bergerak.</li><li>Foto paling kecil.</li></ul></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SARAN ================= -->
+  <section id="saran" aria-labelledby="saran-t">
+    <div class="wrap">
+      <h2 id="saran-t">Saran</h2>
+      <div class="rec">
+        <p><b>Pakai C1.</b> Semua yang kamu suka dari C tetap ada (angka, wajah, harga di tombol), dan review masuk ke ruang yang tadinya kosong di samping foto. Fotonya malah jadi lebih besar.</p>
+        <p>Cincin biru di wajah Evan nyambungin kutipan ke tumpukan wajah, dan polanya sama dengan section "Kata mereka", jadi halaman terasa satu bahasa. Kalau mau layar pertama lebih tenang dan pakai kutipan bahasa Indonesia, ambil C2. C3 saya taruh terakhir: paling ramai dan ngulang section review.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">Wireframe, bukan desain final · 2026-12-10 · isi dari PRODUCT.md dan index.html</footer>
+</body>
+</html>

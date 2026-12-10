@@ -69,7 +69,7 @@
   .btn:hover{background:var(--blue-deep);box-shadow:0 10px 22px -8px rgba(33,80,214,.65);transform:translateY(-1px)}
   .btn:hover svg.i{transform:translateX(3px)}
   .btn:active{transform:translateY(0);box-shadow:0 4px 10px -6px rgba(33,80,214,.6)}
-  .btn-sm{padding:12px 20px;font-size:14px}
+  .btn-sm{padding:12px 20px;font-size:14px;min-height:44px}
   .btn-line{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:none}
   .btn-line svg.i{color:var(--blue)}
   .btn-line:hover{background:#fff;border-color:var(--blue);box-shadow:0 8px 18px -12px rgba(33,80,214,.5)}
@@ -105,11 +105,13 @@
   .links a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease-out)}
   .links a:hover::after{transform:scaleX(1)}
 
+  /* desktop: kiri = nama, role, tombol, wajah + rating, lede. kanan = 3 angka (atas), kartu review (bawah). foto di tengah-bawah. */
   .hero{
-    position:relative;
-    display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr auto;column-gap:32px;
+    --ph:clamp(420px,min(calc(100svh - 170px),52vw),720px); /* tinggi foto */
+    position:relative;container-type:inline-size;
+    display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto auto auto 1fr auto;column-gap:32px;
     min-height:clamp(600px,calc(100svh - 96px),820px);
-    padding-top:clamp(16px,3vh,40px);
+    padding-top:clamp(16px,3vh,40px);padding-bottom:clamp(32px,5vh,56px);
   }
   .ghost{
     position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);z-index:0;
@@ -120,31 +122,68 @@
     grid-column:1;grid-row:1;position:relative;z-index:2;justify-self:start;
     font-style:italic;font-weight:300;font-size:clamp(56px,6.4vw,96px);line-height:.92;letter-spacing:-.035em;
   }
-  .hero .cta{grid-column:1;grid-row:2;align-self:start;justify-self:start;margin-top:30px;position:relative;z-index:2}
-  .lede{grid-column:1;grid-row:3;position:relative;z-index:2;max-width:22ch;font-size:clamp(18px,1.45vw,21px);line-height:1.45;padding-bottom:clamp(40px,7vh,72px);text-wrap:pretty}
+  .role{
+    grid-column:1;grid-row:2;justify-self:start;position:relative;z-index:2;margin-top:12px;
+    font-weight:800;text-transform:uppercase;font-size:clamp(24px,2.4vw,34px);line-height:1;letter-spacing:-.02em;white-space:nowrap;
+  }
+  .sub,.m-only,.h1-break{display:none}
+  /* di desktop, .stage dan .floor cuma pembungkus: isinya ditaruh langsung di grid .hero */
+  .stage,.floor{display:contents}
   .photo{
     position:absolute;bottom:0;left:50%;z-index:1;translate:-46% 0;
-    height:clamp(420px,min(calc(100svh - 170px),52vw),720px);width:auto;max-width:none;
-    animation:rise 1.2s var(--ease-out) both;
+    height:var(--ph);width:auto;max-width:none;
   }
-  @keyframes rise{from{transform:translateY(32px);filter:blur(8px)}to{transform:none;filter:none}}
-  .more{display:contents}
-  .follow{grid-column:2;grid-row:1;justify-self:end;position:relative;z-index:2;max-width:290px;padding-top:12px}
-  .follow-title{font-size:17px;font-weight:500;margin-bottom:12px}
-  .social{display:flex;gap:10px;margin-bottom:16px}
+  /* urutan sama dengan mobile (rating dulu, baru tombol), jadi urutan Tab ikut urutan visual */
+  .hero .cta{grid-column:1;grid-row:4;align-self:start;justify-self:start;margin-top:22px;position:relative;z-index:2}
+
+  /* tiga angka: satu suara dengan .stats (Figure, italic 300) */
+  .facts{grid-column:2;grid-row:1 / span 4;align-self:start;justify-self:end;width:min(100%,300px);position:relative;z-index:2;padding-top:12px;display:grid}
+  .facts div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:4px;padding:14px 0 16px;border-top:1px solid var(--line)}
+  .facts dd{font-style:italic;font-weight:300;font-size:clamp(36px,3.8vw,52px);line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+  .facts dt{color:var(--mute);font-size:14px;line-height:1.35}
+
+  /* wajah reviewer + rating */
+  /* teks rating berhenti sebelum rambut di foto (tepi kiri kepala = 0,26 x lebar foto dari tepi kiri foto) */
+  .hero-proof{grid-column:1;grid-row:3;justify-self:start;position:relative;z-index:2;margin-top:22px;display:flex;align-items:center;gap:12px;max-width:calc(50cqw - .172 * var(--ph) - 24px)}
+  .stack{display:flex;flex:none}
+  .stack img{width:36px;height:36px;border-radius:50%;object-fit:cover;background:#fff;border:2px solid #fff}
+  .stack img + img{margin-left:-11px}
+  /* cincin Call Blue = wajah yang kutipannya tampil di kartu (motif yang sama dengan "Kata mereka") */
+  .stack img.on{position:relative;z-index:1;box-shadow:0 0 0 2px var(--blue)}
+  .hero-proof p{font-size:14px;line-height:1.35;color:var(--mute)}
+  .hero-proof b{color:var(--ink);font-weight:500}
+  .star{color:var(--blue)}
+  .hero-proof a{position:relative;color:var(--blue);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+  /* area sentuh 44px tanpa nambah tinggi baris dan tanpa melebarkan cincin fokus */
+  .hero-proof a::after{content:"";position:absolute;left:-6px;right:-6px;top:-15px;bottom:-14px}
+
+  /* kartu review: border hairline, tanpa shadow (Single Elevation Rule) */
+  .rcard{
+    grid-column:2;grid-row:6;justify-self:end;align-self:end;position:relative;z-index:2;width:min(100%,320px);
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px 14px;
+  }
+  .rcard blockquote{font-size:15px;line-height:1.45;text-wrap:pretty}
+  .rcard figcaption{display:flex;align-items:center;gap:12px;margin-top:12px}
+  .rcard figcaption img{width:36px;height:36px;flex:none;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #fff,0 0 0 4px var(--blue);margin:0 2px}
+  .rcard figcaption b{display:block;font-size:14px;font-weight:500;line-height:1.25}
+  .rcard figcaption span span{display:block;font-size:13px;line-height:1.3;color:var(--mute)}
+
+  /* lede dan link berhenti sebelum tepi kiri foto (foto lebar = 0,861 x tinggi, geser -46%) */
+  .more{grid-column:1;grid-row:6;align-self:end;position:relative;z-index:2;margin-top:20px;max-width:min(34ch,calc(50cqw - .396 * var(--ph) - 28px))}
+  .lede{font-size:clamp(16px,1.25vw,18px);line-height:1.5;text-wrap:pretty}
+  .follow{display:flex;flex-wrap:wrap;align-items:center;column-gap:12px;margin-top:18px}
+  .follow-title{font-size:15px;font-weight:500;white-space:nowrap}
+  .social{display:flex;gap:10px}
   .social a{
-    display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px 0 12px;border-radius:999px;
+    display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px 0 14px;border-radius:999px;cursor:pointer;
     background:rgba(255,255,255,.85);border:1px solid rgba(33,80,214,.18);font-size:14px;font-weight:500;
     transition:border-color .25s,background-color .25s;
   }
   .social a:hover{border-color:var(--blue);background:#fff}
   .social svg.i{width:17px;height:17px;color:var(--blue)}
-  .follow-desc{color:var(--mute);font-size:15px;line-height:1.55;text-wrap:pretty}
-  .role{
-    grid-column:2;grid-row:3;justify-self:end;text-align:right;position:relative;z-index:2;
-    font-weight:800;text-transform:uppercase;font-size:clamp(40px,4.4vw,66px);line-height:.95;letter-spacing:-.02em;
-    padding-bottom:clamp(40px,7vh,72px);
-  }
+  .follow-desc{flex:0 0 100%;margin-top:12px;color:var(--mute);font-size:14.5px;line-height:1.5;text-wrap:pretty}
+  /* laptop pendek: angka di kolom kanan sudah memuat isi yang sama, jadi baris ini dilepas supaya layar pertama muat */
+  @media (min-width:901px) and (max-height:820px){.follow-desc{display:none}}
 
   /* ---------- Kenalan ---------- */
   .about{padding:var(--section) 0}
@@ -295,23 +334,52 @@
     .path{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:56px}
     .stop:nth-child(3)::after{display:none}
   }
+  /* nav desktop di lebar 901 sampai 1060: logo dan link tidak boleh patah baris */
+  @media (min-width:901px) and (max-width:1060px){
+    nav{gap:16px}
+    .logo{font-size:21px;white-space:nowrap}
+    .links{gap:14px;font-size:14px;white-space:nowrap}
+    .top .btn-sm{white-space:nowrap;padding:12px 16px}
+  }
   @media (max-width:900px){
-    .links{display:none}
-    .top{background:linear-gradient(180deg,#fff 0%,#fff 18%,var(--sky-soft) 42%,var(--sky) 70%)}
-    .hero{display:flex;flex-direction:column;align-items:flex-start;min-height:0;padding-top:8px}
+    .links,.ghost{display:none}
+    .top{background:linear-gradient(180deg,#fff 0,#fff 150px,var(--sky-soft) 320px,var(--sky) 500px)}
+    nav{padding:16px 0}
+
+    /* layar pertama HP: nama, role, foto + kartu review, lantai putih (angka, wajah, tombol), lalu lede */
+    .hero{display:flex;flex-direction:column;align-items:stretch;min-height:0;padding:0}
     h1{font-size:clamp(48px,14vw,76px)}
-    .lede{max-width:32ch;padding-bottom:0;font-size:17px}
-    .hero .cta{margin-top:-84px;margin-left:2px;z-index:3;box-shadow:0 12px 26px -10px rgba(14,21,37,.55)}
-    .more{display:block;align-self:stretch;margin:28px calc(-1 * var(--gutter)) 0;padding:28px var(--gutter) 8px;background:#fff;position:relative;z-index:2}
-    .follow{display:grid;grid-template-columns:auto auto;justify-content:start;justify-self:start;align-items:center;column-gap:12px;padding-top:24px;max-width:36ch}
-    .h1-break{display:none}
-    .follow-title,.social{margin:0}
-    .follow-title{white-space:nowrap}
-    .follow-desc{grid-column:1 / -1;margin-top:12px}
-    .role{justify-self:auto;text-align:left;padding:14px 0 0;font-size:clamp(20px,6.4vw,40px);line-height:1;white-space:nowrap}
-    .role br{display:none}
-    .photo{position:relative;left:auto;translate:none;align-self:flex-end;height:auto;width:min(92%,420px);margin-top:10px}
-    .ghost{top:clamp(260px,62vw,420px);bottom:auto;transform:translateX(-50%);font-size:clamp(96px,30vw,180px)}
+    .role{margin-top:10px;font-size:clamp(20px,6.4vw,40px)}
+    .sub{display:block;margin-top:4px;font-size:15px;line-height:1.4;color:var(--mute)}
+    .m-only{display:inline}
+    .d-only{display:none}
+
+    .stage{display:block;position:relative;height:clamp(240px,64vw,480px);margin-top:8px}
+    .photo{left:auto;right:-8px;translate:none;height:100%}
+    .rcard{
+      grid-column:auto;grid-row:auto;justify-self:auto;align-self:auto;
+      position:absolute;left:0;bottom:12px;width:clamp(184px,52%,280px);padding:12px 12px 10px;
+    }
+    .rcard blockquote{font-size:13px;line-height:1.42}
+    .rcard figcaption{gap:10px;margin-top:8px}
+    .rcard figcaption img{width:32px;height:32px;margin:0 2px}
+    .rcard figcaption b{font-size:13px}
+    .rcard figcaption span span{font-size:12px}
+
+    .floor{display:block;position:relative;z-index:2;margin:0 calc(-1 * var(--gutter));padding:12px var(--gutter) 0;background:#fff;border-top:1px solid var(--line)}
+    .facts{grid-column:auto;grid-row:auto;justify-self:auto;grid-template-columns:repeat(3,minmax(0,1fr));width:auto;padding-top:0}
+    .facts div{gap:2px;padding:0;border-top:0}
+    .facts div + div{padding-left:6px;border-left:1px solid var(--line)}
+    .facts dd{font-size:26px;line-height:1.05}
+    .facts dt{font-size:12px;line-height:1.3;letter-spacing:-.01em}
+    .hero-proof{grid-column:auto;grid-row:auto;max-width:none;margin-top:10px;gap:10px}
+    .stack img{width:34px;height:34px}
+    .stack img + img{margin-left:-12px}
+    .hero-proof p{font-size:13px}
+    .hero .cta{grid-column:auto;grid-row:auto;margin-top:14px;min-height:48px;align-self:flex-start}
+
+    .more{grid-column:auto;grid-row:auto;align-self:stretch;display:block;max-width:none;margin:0 calc(-1 * var(--gutter));padding:22px var(--gutter) 8px;background:#fff}
+    .lede{max-width:32ch;font-size:17px;line-height:1.45}
     .head,.about-grid,.review,.price,.close-panel{grid-template-columns:minmax(0,1fr)}
     .head p{justify-self:start}
     .review{grid-template-areas:"faces" "bar" "main";grid-template-rows:none;row-gap:24px}
@@ -328,10 +396,29 @@
     .close-panel{padding:40px 28px 0;margin-top:56px}
     .close-photo{position:relative;right:auto;height:320px;margin:28px auto 0}
   }
+  /* tablet: susunan HP tetap, tapi ukuran dibesarkan dan tombol sejajar dengan wajah + rating */
+  @media (min-width:600px) and (max-width:900px){
+    .rcard{width:300px;padding:16px 18px 14px}
+    .rcard blockquote{font-size:16px}
+    .rcard figcaption{gap:12px;margin-top:12px}
+    .rcard figcaption img{width:36px;height:36px}
+    .rcard figcaption b{font-size:14px}
+    .rcard figcaption span span{font-size:13px}
+    .floor{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:24px;padding-top:20px}
+    .facts{grid-column:1 / -1}
+    .facts dd{font-size:clamp(36px,5.4vw,48px)}
+    .facts dt{font-size:14px}
+    .facts div + div{padding-left:16px}
+    .hero-proof{grid-column:1;margin-top:20px;gap:12px}
+    .stack img{width:40px;height:40px}
+    .stack img + img{margin-left:-14px}
+    .hero-proof p{font-size:14px}
+    .hero .cta{grid-column:2;margin-top:20px;align-self:center;justify-self:end}
+  }
   @media (min-width:701px) and (max-width:900px){
-    .more{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:48px;align-items:start}
+    .more{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:48px;align-items:start;padding-top:28px}
     .lede,.follow{grid-row:1}
-    .follow{padding-top:4px}
+    .follow{margin-top:0}
   }
   @media (max-width:700px){
     .path{grid-template-columns:minmax(0,1fr);row-gap:0}
@@ -345,8 +432,21 @@
     .topic{min-height:0;gap:18px}
   }
   @media (max-width:380px){
-    .logo{font-size:21px;white-space:nowrap}
+    nav{gap:12px}
+    .logo{font-size:20px;white-space:nowrap}
     .top .btn-sm{white-space:nowrap;padding:11px 16px}
+  }
+  /* HP sempit: foto bergeser ke kiri, jadi kartu dipadatkan dan foto dibikin lebih tinggi supaya kartu tetap di bawah dagu */
+  @media (max-width:374px){
+    .stage{height:256px}
+    .rcard{padding:10px 10px 8px}
+    .rcard blockquote{font-size:12.5px;line-height:1.4}
+    .rcard figcaption{margin-top:6px}
+    .hero-proof p{font-size:12.5px}
+  }
+  @media (max-width:350px){
+    .logo{font-size:18px}
+    .top .btn-sm{padding:11px 14px;font-size:13.5px}
   }
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation:none!important;transition:none!important}
@@ -383,9 +483,34 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="ghost" aria-hidden="true">SINI CERITA</div>
       <h1 id="hero-title">HALO,<br>INI<span class="h1-break"><br></span> IHSAN</h1>
-      <p class="role">Teman <br>ngobrol <br>karir</p>
-      <img class="photo" src="assets/hero-team-cutout.webp" width="1292" height="1500" alt="Ihsan tersenyum dengan tangan bersedekap" fetchpriority="high">
-      <a class="btn cta" href="#harga">Ajak ngobrol <svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+      <p class="role">Teman ngobrol karir</p>
+      <p class="sub">ex-Tokopedia &amp; TikTok Shop</p>
+      <div class="stage">
+        <img class="photo" src="assets/hero-team-cutout.webp" width="1292" height="1500" alt="Ihsan tersenyum dengan tangan bersedekap" fetchpriority="high">
+        <!-- kutipan asli dari ADPList (sama dengan review Johan di "Kata mereka"); "…" = bagian yang dipotong -->
+        <figure class="rcard">
+          <blockquote>“… provided me with new perspectives on both engineering and management.”</blockquote>
+          <figcaption><img src="assets/reviewers/johan.webp" width="160" height="160" alt=""><span><b>Johan Sutrisno</b><span>Product Engineer · Zero&nbsp;One&nbsp;Group</span></span></figcaption>
+        </figure>
+      </div>
+      <div class="floor">
+        <dl class="facts" aria-label="Pengalaman Ihsan">
+          <div><dt>tahun ngoprek frontend<span class="d-only"> di Tokopedia &amp; TikTok Shop</span></dt><dd>10+</dd></div>
+          <div><dt>engineer pernah dipimpin</dt><dd>20+</dd></div>
+          <div><dt><span class="m-only">mentor</span><span class="d-only">Engineering Mentor</span> di ADPList</dt><dd>Top 1%</dd></div>
+        </dl>
+        <div class="hero-proof">
+          <span class="stack" aria-hidden="true">
+            <img class="on" src="assets/reviewers/johan.webp" width="160" height="160" alt="">
+            <img src="assets/reviewers/evan.webp" width="160" height="160" alt="">
+            <img src="assets/reviewers/vicky.webp" width="160" height="160" alt="">
+            <img src="assets/reviewers/dimas.webp" width="160" height="160" alt="">
+            <img src="assets/reviewers/adith.webp" width="160" height="160" alt="">
+          </span>
+          <p><span class="star" aria-hidden="true">★</span> <b>4.6/5</b> dari 16 rating ADPList<br><a href="#kata-mereka" data-review="rv-1">baca ceritanya</a></p>
+        </div>
+        <a class="btn cta" href="#harga">Ajak ngobrol · Rp50.000 <svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+      </div>
       <div class="more">
         <p class="lede">Pernah di posisi engineer yang bingung, pernah juga pegang 20+ engineer dan bantu tim tumbuh. Jadi masalahnya bisa dilihat dari dua sisi. Yuk, kita ngobrol bareng dulu, siapa tahu bisa membantu&nbsp;<span class="emo" aria-hidden="true">😉</span></p>
         <div class="follow">
@@ -711,6 +836,14 @@
       if (e.key === "ArrowLeft" || e.key === "ArrowUp") { e.preventDefault(); show(k - 1, true); }
       if (e.key === "Home") { e.preventDefault(); show(0, true); }
       if (e.key === "End") { e.preventDefault(); show(panels.length - 1, true); }
+    });
+  });
+  /* link di luar section ini (mis. "baca ceritanya" di hero) yang mau buka review tertentu.
+     Link tetap lompat ke #kata-mereka seperti biasa, di sini cuma ganti review yang tampil. */
+  document.querySelectorAll("[data-review]").forEach(a => {
+    a.addEventListener("click", () => {
+      const i = panels.findIndex(p => p.id === a.dataset.review);
+      if (i >= 0) show(i);
     });
   });
   document.getElementById("rv-prev").addEventListener("click", () => show(k - 1));
