@@ -209,7 +209,7 @@ Gently rounded frames (16px) for cards, photo albums, the price card and the clo
 - **Line:** Paper fill, Ink text, Hairline border, leading icon in Call Blue; border turns Call Blue on hover.
 - **On Call Blue:** inverted (Paper fill, Call Blue text, Sky Wash on hover, white focus outline).
 - **Unavailable:** Slate Mute fill, no shadow, not clickable, with a short note under it.
-- **Labels follow the destination:** buttons before the price section say "Ajak ngobrol" and scroll to it; from the price section on they say "Daftar obrol" and open the booking link (a Google Form). The price is not in the label: it sits in the price lockup next to the button. The closing button carries `data-booking` and takes the price button's link once it is set; until then it scrolls to the price section.
+- **Labels follow the destination:** buttons before the price section say "Ajak ngobrol" and scroll to it; from the price section on they say "Daftar obrol" and open the booking link. The price is not in the label: it sits in the price lockup next to the button. The closing button carries `data-booking` and takes the price button's link once it is set; until then it scrolls to the price section.
 
 ### Calls between sections
 - **Phone bottom bar (under 900px):** fixed to the bottom, Paper with a Hairline top border and no shadow, holding the struck normal price, the current price and "45 menit · online" stacked, and an "Ajak ngobrol" button to the price section. It slides in once the first-screen button has scrolled away and hides while the price section or the closing panel is on screen, since both have their own button. Respects the bottom safe area.
