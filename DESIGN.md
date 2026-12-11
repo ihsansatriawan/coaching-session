@@ -220,6 +220,9 @@ The normal price is small and struck, the current price big under it: "Rp100.000
 
 **The Real Discount Rule.** The struck price is shown only because Rp100.000 is the real normal price and Rp50.000 the real current one (see PRODUCT.md). No countdown, no "slots left", no red, and no badge: "Diskon 50%" is plain Ink text in the line under the button. If the discount ends, remove the struck price everywhere (the lockup, the bottom bar and the price card) in one change.
 
+### Share image (link preview)
+`assets/og-image.png`, 1200×630, built from `assets/og-image-source.html` (open it at 1200×630 and screenshot). It is what Threads and other apps show when the link is shared, so it is the first screen for people who have not opened the page. It holds one verbatim review quote about talking to a friend (cut with "…"), the reviewer's face and name with the Call Blue ring, "Ngobrol karir bareng Ihsan" in the 800 voice, and the half-body cutout bleeding off the right edge. No price, rating card or credential list. Feeds crop it to about 2:1 and show it about 360px wide, so keep everything inside the middle 600px of height and nothing that matters under 40px. If the quote changes, update the image, `og:image:alt` and this note together.
+
 ### Cards / Containers
 - **Corner Style:** 16px.
 - **Background:** Paper with a Hairline border; the one key card is Call Blue with Paper text.
